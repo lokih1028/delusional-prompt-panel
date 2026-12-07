@@ -1,0 +1,7 @@
+{
+  "name": "prompt-panel",
+  "displayName": "许愿提示词面板 (@poteto)",
+  "description": "基于 @poteto 方法论的右侧常驻提示词面板：支持输入简单需求一键生成许愿提示词、按场景速查卡片、积木式拼装、中英模式切换、本地自定义收藏与一键直发当前对话。",
+  "version": "1.1.0",
+  "logo": "assets/logo.svg"
+}

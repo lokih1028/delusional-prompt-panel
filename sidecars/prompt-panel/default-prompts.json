@@ -1,0 +1,142 @@
+[
+  {
+    "id": "intent-vocab",
+    "category": "意图对齐",
+    "title": "词穷破冰：说不清想要什么",
+    "scene": "心里有画面或手感，但缺少该领域的专业术语，担心 AI 顺着外行比喻跑偏。",
+    "tags": ["词穷", "专业术语", "翻译"],
+    "promptMixed": "I lack the vocabulary to describe what I want. 我现在只能凭直觉形容，先不要急着动手写代码或改文件。\n请先充当专业词汇翻译官：列出行业内对应的准确概念、常见流派及区别，帮我对齐语言后再开工。",
+    "promptZh": "我缺少这个领域的专业词汇来准确描述想要的效果，现在只能凭直觉形容，先不要急着动手。\n请你先充当专业词汇翻译官，列出行业内对应的准确概念、几种常见实现方向及区别，等我选定后再开工。",
+    "builtin": true
+  },
+  {
+    "id": "intent-reframe",
+    "category": "意图对齐",
+    "title": "Reframe：换专业坐标系重述问题",
+    "scene": "需求描述比较口语化或存在多种理解，想让 AI 先帮自己重新界定问题。",
+    "tags": ["reframe", "校准", "多解"],
+    "promptMixed": "Reframe this request before doing any work: identify where my wording is vague or non-standard, map what I'm describing to proper domain concepts, and show me 2-3 distinct interpretations with clear trade-offs so I can pick the right one.",
+    "promptZh": "在动手前先帮我重述这个需求：指出我表述中含糊或不准确的地方，把它映射到对应领域的准确概念上，并给出 2 到 3 种不同理解方向及各自取舍，等我选定后再执行。",
+    "builtin": true
+  },
+  {
+    "id": "intent-sharpen",
+    "category": "意图对齐",
+    "title": "Sharpen：把粗糙想法锐化成专家任务书",
+    "scene": "想做一件事，但不想自己漏掉边界条件、输入检查和验收标准。",
+    "tags": ["sharpen", "验收标准", "只加深"],
+    "promptMixed": "Do not execute yet. Sharpen my prompt into a specialist-grade brief: add unstated constraints, primary inputs/files to inspect, edge cases a top expert would check unprompted, and the exact empirical verification that proves the result is right.",
+    "promptZh": "先不要执行。请把我的需求锐化成一份专家级任务书：补齐我没明说但必须考虑的前提约束、需要核查的一手材料、容易踩坑的边界条件，以及怎样用实测结果证明最终交付是正确的。",
+    "builtin": true
+  },
+  {
+    "id": "intent-restate",
+    "category": "意图对齐",
+    "title": "In Your Own Words：动手前复述验真",
+    "scene": "聊了很多轮或刚口述完复杂需求，怕 AI 理解歪了，写代码前最后一道保险。",
+    "tags": ["复述", "防跑偏", "确认"],
+    "promptMixed": "Before writing any code or making changes, restate my ultimate goal, the core problem we are solving, and what we are explicitly NOT doing in your own words. Wait for my confirmation.",
+    "promptZh": "在写第一行代码或修改任何文件之前，请先用你自己的话复述：我的最终目标是什么、正在解决的核心问题是什么、以及明确不做什么。等我确认后再动手。",
+    "builtin": true
+  },
+  {
+    "id": "delusional-100x",
+    "category": "妄想目标",
+    "title": "提速 100 倍（逼出结构级优化）",
+    "scene": "脚本、渲染、页面加载或数据处理太慢，拒绝不痛不痒的小修小补。",
+    "tags": ["100x", "性能", "实证"],
+    "promptMixed": "Make this 100x faster. Be empirical.\n先测出当前完整耗时和各阶段占比，禁止做表面微调，直接找数量级提速的结构方案（缓存、并行、算法或删冗余）。改完用同一份输入重跑计时，给出前后实测对比表，并证明输出质量没有下降。",
+    "promptZh": "把这个流程提速 100 倍，并且全程讲实证。\n先实测当前完整耗时与各阶段耗时占比；不要做不痛不痒的小微调，直接寻找能带来数量级提速的结构性方案。修改后用同一份输入重跑计时，给出前后对比数据并证明结果质量没有下降。",
+    "builtin": true
+  },
+  {
+    "id": "delusional-half",
+    "category": "妄想目标",
+    "title": "删掉一半代码且功能不坏",
+    "scene": "项目/脚本反复改了很多轮，越来越臃肿、一改就坏。",
+    "tags": ["瘦身", "删代码", "清单确认"],
+    "promptMixed": "Delete half the codebase without breaking anything. Prove empirically that nothing broke.\n先不要直接删文件：先列出一份“可删减清单”（重复逻辑、死分支、过度封装、冗余配置），说明影响范围等我确认后再执行瘦身，并用真实输入输出对比证明核心功能 100% 一致。",
+    "promptZh": "在不破坏任何现有功能的前提下，尝试删掉一半代码，并用实证证明没有改坏任何东西。\n先不要直接动手删文件：请先列出一份“可删减清单”（重复轮子、死分支、过度封装、多余配置），等我确认后再执行，并用真实输入输出对比证明核心功能完全一致。",
+    "builtin": true
+  },
+  {
+    "id": "delusional-prop-test",
+    "category": "妄想目标",
+    "title": "把修过的 Bug 变成性质测试",
+    "scene": "同一个毛病反复出现（乱码、黑屏、漏字段、排版崩坏），想彻底封死复发。",
+    "tags": ["防复发", "性质测试", "护栏"],
+    "promptMixed": "Turn every bug we've ever fixed (and this failure mode) into a property test so it is mechanically impossible to regress silently. Be empirical.\n不要只在文档里加口头提醒；找出触发这类错误的各类边界输入写成自动校验，并实证证明：修之前会稳定报警，修之后稳定通过。",
+    "promptZh": "把我们修过的同类故障变成“性质测试”（自动覆盖各类边界输入反复校验），从机制上杜绝它静默复发。\n不要只在说明文档里写“以后注意”；请写出自动校验脚本或测试，并用实证证明：修复前能稳定拦截报错，修复后能稳定通过。",
+    "builtin": true
+  },
+  {
+    "id": "empirical-invariants",
+    "category": "实证与排雷",
+    "title": "找出所有隐含假设并找反例",
+    "scene": "代码看起来能跑，但总感觉暗处藏着边界条件一碰就炸的雷。",
+    "tags": ["隐含假设", "反例", "排雷"],
+    "promptMixed": "Find all implicit invariants in this code/workflow, formally prove them or find concrete counterexamples. Prove empirically.\n把那些“没明说但默认一定成立”的前提列出来，主动构造能把它们打穿的反例输入并实际运行验证。",
+    "promptZh": "找出这段代码或工作流里所有“没明说但默认一定成立”的前提假设，要么严格证明它一定成立，要么给我构造出能把它打穿的具体反例，并实际运行验证。",
+    "builtin": true
+  },
+  {
+    "id": "empirical-cheat",
+    "category": "实证与排雷",
+    "title": "万能后缀：禁止嘴炮，用实证交卷",
+    "scene": "任何优化、排错、选型任务末尾加上这一句，防止 AI 靠脑补宣布“已修好”。",
+    "tags": ["empirical", "实证", "防敷衍"],
+    "promptMixed": "Be empirical. Prove empirically.\n不要用“理论上应该可以”或“看起来没问题”敷衍；请把修改前后的真实运行输出、耗时数据、截图或可复现验证结果摆出来。",
+    "promptZh": "全程讲实证，用实测结果证明。\n不要用“理论上可行”或“看起来已修复”敷衍；请给出修改前后的真实运行输出、对比数据或可复现的验证结果。",
+    "builtin": true
+  },
+  {
+    "id": "audit-light",
+    "category": "规则审计",
+    "title": "轻量版：Skill / 规则文档瘦身对比",
+    "scene": "感觉提示词/规则越写越长，怀疑反而拖慢或干扰了 AI 表现。",
+    "tags": ["瘦身", "规则审计", "轻量"],
+    "promptMixed": "Audit my rules/skill text: delete anything restating obvious code/常识, convert mechanically enforceable rules into scripts/checks/tests, and keep only irreducible judgment calls. Prove empirically on 1-2 representative tasks that the slim version matches or beats the bloated one.",
+    "promptZh": "审计我当前的规则与 Skill 文本：删掉复述常识的废话，把能用脚本/测试自动检查的条款转成硬护栏后删掉文字，只保留真正需要判断力的核心原则。挑 1 到 2 个真实任务实测对比“精简版 vs 原版”，没带来明显提升的句子全部删掉。",
+    "builtin": true
+  },
+  {
+    "id": "audit-full",
+    "category": "规则审计",
+    "title": "完整版：4 步盲测消融审计（@poteto 原版）",
+    "scene": "严肃清理整个仓库的 AGENTS.md、Skills、Cursor Rules 与架构文档。",
+    "tags": ["ablation", "消融实验", "AGENTS.md"],
+    "promptMixed": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+    "promptZh": "全面审计仓库里所有给 AI 看的非结构化文本（AGENTS.md、Skills、Rules、架构说明文档），尽可能把它们替换成可执行的代码、类型约束、Lint 检查和自动化测试，再用实证证明哪些文字真正配得上占用上下文窗口。\n\n1. 盘点分类：列出每个文档/规则/Skill 的字节大小，把每条要求分成三类：复述代码常识（删）、可机械强制检查（转为自动检查/测试后删文字）、不可替代的主观判断（极简候选保留）。\n2. 先立硬规矩再删废话：先把可自动化的规则落进 CI/测试/校验脚本，再删掉失效文本。\n3. 盲测消融实验：挑 1–2 个真实代表任务，提前定好淘汰门槛（如长规则中位数得分须高出短规则至少 2 分），对比 A（全套）/ B（仅领域）/ C（极简零 Skill）各跑 3 次独立实验，核查哪些文档从未被打开，盲评打分。\n4. 输出成绩单并按淘汰线删掉拖后腿的文本；以后再遇反复踩坑，一律变成测试或自动检查，不再写新的口头唠叨。",
+    "builtin": true
+  },
+  {
+    "id": "ambition-zero-config",
+    "category": "延伸野心",
+    "title": "零配置启动挑战（逼出极简体验）",
+    "scene": "工具或脚本参数太多、接手门槛高，想让它做到开箱即用。",
+    "tags": ["零配置", "极简", "可用性"],
+    "promptMixed": "Make this runnable with zero configuration and zero manual setup steps—if any setting can be safely inferred, delete the config option. Prove empirically on a clean run.",
+    "promptZh": "把这个工具改造成“零配置、零手工准备”就能直接跑通——凡是能安全自动推断的设置项全部砍掉，并在干净环境下实测跑通证明。",
+    "builtin": true
+  },
+  {
+    "id": "ambition-adversary",
+    "category": "延伸野心",
+    "title": "红队攻击：假设它至少错 3 处",
+    "scene": "比问“有没有 Bug”有效十倍，逼 AI 像攻击者一样找隐藏问题。",
+    "tags": ["红队", "找暗坑", "反例"],
+    "promptMixed": "Assume this implementation is silently wrong in at least 3 ways. Act as an adversary and find concrete inputs or edge cases that break it, proving each failure empirically.",
+    "promptZh": "先假设当前方案至少藏着 3 个不会报错但结果不对的暗坑。请你扮演攻击者，找出能把它打穿的具体输入或边界情况，并逐个跑出实证。",
+    "builtin": true
+  },
+  {
+    "id": "ambition-linear",
+    "category": "延伸野心",
+    "title": "5 分钟线性读懂 & 砍掉 80% 依赖",
+    "scene": "代码绕来绕去看不懂，或者为了一个小功能引入了一堆重型依赖。",
+    "tags": ["线性可读", "去依赖", "极简"],
+    "promptMixed": "Eliminate hidden state and cross-file indirection until the data flow can be traced linearly in under 5 minutes without explanatory comments. Also check: if we dropped 80% of external dependencies/layers, what is the simplest direct implementation? Compare empirically.",
+    "promptZh": "消灭所有隐蔽状态和跨文件绕圈跳转，直到整条数据流不用写解释性注释也能在 5 分钟内顺着读懂；同时评估如果砍掉 80% 的外部依赖和中间层，最直接的最简实现是什么，并用实测对比效果。",
+    "builtin": true
+  }
+]

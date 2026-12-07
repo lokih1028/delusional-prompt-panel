@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>许愿提示词</title>
+<script src="/preload.js"></script>
+<style>
+  :root {
+    --bg: var(--background, #ffffff);
+    --ink: var(--foreground, #18181b);
+    --surface: var(--card, var(--background, #ffffff));
+    --muted-bg: var(--muted, color-mix(in srgb, var(--ink) 5%, var(--bg)));
+    --line: var(--border, color-mix(in srgb, var(--ink) 12%, var(--bg)));
+    --ink-soft: var(--muted-foreground, color-mix(in srgb, var(--ink) 56%, var(--bg)));
+    --cta: var(--primary, var(--accent, #2563eb));
+    --cta-fg: var(--primary-foreground, #ffffff);
+    --sel-bg: color-mix(in srgb, var(--cta) 12%, var(--surface));
+    --sel-border: color-mix(in srgb, var(--cta) 45%, var(--line));
+    --sel-ink: var(--cta);
+    --amber-bg: #fef3c7;
+    --amber-ink: #b45309;
+    --code-bg: #181c20;
+    --code-ink: #e5edf4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: var(--background, #15191d);
+      --ink: var(--foreground, #eef2f6);
+      --surface: var(--card, color-mix(in srgb, var(--ink) 4%, var(--bg)));
+      --muted-bg: var(--muted, color-mix(in srgb, var(--ink) 8%, var(--bg)));
+      --line: var(--border, color-mix(in srgb, var(--ink) 14%, var(--bg)));
+      --ink-soft: var(--muted-foreground, color-mix(in srgb, var(--ink) 62%, var(--bg)));
+      --cta: var(--primary, var(--accent, #3b82f6));
+      --cta-fg: var(--primary-foreground, #ffffff);
+      --sel-bg: color-mix(in srgb, var(--cta) 20%, var(--surface));
+      --sel-border: color-mix(in srgb, var(--cta) 55%, var(--line));
+      --sel-ink: color-mix(in srgb, var(--cta) 85%, #ffffff);
+      --amber-bg: #3b2a10;
+      --amber-ink: #fbbf24;
+      --code-bg: #101418;
+      --code-ink: #dbe4ec;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
+    font-size: 13px;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--muted-bg);
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 11px;
+    padding: 3px 8px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .seg button.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 4px 9px;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+  .btn:hover { border-color: var(--cta); }
+  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn-primary {
+    background: var(--cta);
+    color: var(--cta-fg);
+    border-color: var(--cta);
+  }
+  .btn-primary:hover { opacity: 0.92; }
+  .btn-sm { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--muted-bg);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--sel-bg);
+    border-color: var(--sel-border);
+    color: var(--sel-ink);
+  }
+  .main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 2px;
+  }
+  .search-input, .input, .textarea, .select {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 7px 9px;
+    font-size: 12.5px;
+    font-family: inherit;
+    outline: none;
+  }
+  .search-input:focus, .input:focus, .textarea:focus, .select:focus {
+    border-color: var(--cta);
+  }
+  .textarea { resize: vertical; min-height: 66px; line-height: 1.45; }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .pill {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 3px 9px;
+    font-size: 11px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pill.active {
+    background: var(--sel-bg);
+    border-color: var(--sel-border);
+    color: var(--sel-ink);
+    font-weight: 600;
+  }
+  .card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--muted-bg);
+    color: var(--ink-soft);
+    margin-right: 4px;
+  }
+  .fav-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 15px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px;
+  }
+  .fav-btn.on { color: #f59e0b; }
+  .card-scene {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .prompt-box {
+    background: var(--muted-bg);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 7px 8px;
+    font-size: 11.5px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 108px;
+    overflow: hidden;
+    position: relative;
+  }
+  .prompt-box.expanded { max-height: none; }
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+  .spacer { flex: 1; }
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .block {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px solid var(--line);
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--ink-soft);
+  }
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    z-index: 50;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 420px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal-title { font-weight: 700; font-size: 14px; }
+  .empty {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 24px 12px;
+    font-size: 12.5px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--code-bg);
+    color: var(--code-ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease;
+    z-index: 60;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">✨ 许愿提示词</div>
+    <div class="header-actions">
+      <div class="seg" id="langSeg" title="切换中英高效版或纯中文直白版">
+        <button type="button" data-lang="mixed" class="active">中英高效</button>
+        <button type="button" data-lang="zh">纯中文</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="newCardBtn">+ 新建</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button type="button" class="tab-btn active" data-tab="generate">✨ 一键生成</button>
+    <button type="button" class="tab-btn" data-tab="cards">场景速查</button>
+    <button type="button" class="tab-btn" data-tab="builder">积木拼装</button>
+  </div>
+
+  <div class="main" id="generateView">
+    <div class="block">
+      <span class="section-label">输入一句大白话需求，自动生成许愿提示词（Ctrl+Enter 生成）</span>
+      <textarea class="textarea" id="gInput" placeholder="例如：这个视频导出脚本太慢了，帮我优化一下…"></textarea>
+      <div class="pills" id="gExamples">
+        <button type="button" class="pill" data-ex="这个脚本跑太慢了，帮我优化一下">脚本太慢</button>
+        <button type="button" class="pill" data-ex="这个动效不够高级，我说不清想要什么感觉">动效说不清</button>
+        <button type="button" class="pill" data-ex="又出现中文乱码这个老毛病了，修一下">老毛病复发</button>
+        <button type="button" class="pill" data-ex="规则文档越写越长，想帮它瘦身">规则太长</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-soft);cursor:pointer;user-select:none;">
+        <input type="checkbox" id="gUseContext" checked />
+        <span>结合当前对话上下文</span>
+        <span id="gCtxHint" style="font-size:11px;opacity:0.8;"></span>
+      </label>
+      <div class="card-actions">
+        <select class="select" id="gEngineSelect" style="width:auto;flex:1;padding:4px 8px;font-size:11.5px;">
+          <option value="gemini-4-hydrogen-low">Antigravity · Gemini 4 Hydrogen (快速)</option>
+          <option value="gemini-4-neon-low">Antigravity · Gemini 4 Neon (性价比)</option>
+          <option value="gemini-4-carbon-low">Antigravity · Gemini 4 Carbon (最强)</option>
+          <option value="claude-sonnet-5-5-low">Antigravity · Claude Sonnet 5.5</option>
+          <option value="local">本地模板 (0 耗时 / 离线)</option>
+        </select>
+        <button type="button" class="btn btn-primary btn-sm" id="gRunBtn">✨ 生成</button>
+        <button type="button" class="btn btn-sm" id="gClearBtn">清空</button>
+      </div>
+    </div>
+
+    <div class="block" id="gResultBox" style="display:none;">
+      <div id="gMeta" class="card-scene" style="font-weight:600;"></div>
+      <div class="pills" id="gStylePills"></div>
+      <textarea class="textarea" id="gPreview" style="min-height:140px;"></textarea>
+      <div class="card-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="gSendBtn">直发对话</button>
+        <button type="button" class="btn btn-sm" id="gCopyBtn">复制</button>
+        <button type="button" class="btn btn-sm" id="gSaveBtn">存为卡片</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-sm" id="gAiBtn" title="让当前对话里的 AI 结合项目上下文深度改写">AI 深度改写</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="main" id="cardsView" style="display:none;">
+    <input type="text" class="search-input" id="searchInput" placeholder="搜索场景、关键词或英文原句…" />
+    <div class="pills" id="catPills"></div>
+    <div id="cardList" style="display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+
+  <div class="main" id="builderView" style="display:none;">
+    <div class="block">
+      <span class="section-label">1. 你想解决什么？（可留空，直接拼通用模板）</span>
+      <textarea class="textarea" id="bTarget" placeholder="例如：帮我优化这个视频导出脚本，现在跑一次要 3 分钟…"></textarea>
+    </div>
+
+    <div class="block">
+      <span class="section-label">2. 意图对齐阀门（动手前防跑偏，可多选）</span>
+      <div class="pills" id="bValves"></div>
+    </div>
+
+    <div class="block">
+      <span class="section-label">3. 妄想级目标（拉高上限，单选）</span>
+      <div class="pills" id="bGoals"></div>
+    </div>
+
+    <div class="block">
+      <span class="section-label">4. 实证与安全护栏（可多选）</span>
+      <div class="pills" id="bGuards"></div>
+    </div>
+
+    <div class="block">
+      <span class="section-label">5. 拼装结果预览（可直接微调）</span>
+      <textarea class="textarea" id="bPreview" style="min-height:120px;"></textarea>
+      <div class="card-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="bSendBtn">直发对话</button>
+        <button type="button" class="btn btn-sm" id="bCopyBtn">复制</button>
+        <button type="button" class="btn btn-sm" id="bSaveBtn">存为我的卡片</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span id="countInfo">加载中…</span>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="btn btn-sm" id="exportBtn">导出备份</button>
+      <button type="button" class="btn btn-sm" id="resetBtn">恢复内置</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-title" id="modalTitle">新建提示词卡片</div>
+      <input type="hidden" id="mId" />
+      <div>
+        <span class="section-label">标题</span>
+        <input type="text" class="input" id="mTitle" placeholder="例如：封面排版视觉自检" />
+      </div>
+      <div>
+        <span class="section-label">分类</span>
+        <select class="select" id="mCategory">
+          <option value="自定义">自定义</option>
+          <option value="意图对齐">意图对齐</option>
+          <option value="妄想目标">妄想目标</option>
+          <option value="实证与排雷">实证与排雷</option>
+          <option value="规则审计">规则审计</option>
+          <option value="延伸野心">延伸野心</option>
+        </select>
+      </div>
+      <div>
+        <span class="section-label">适用场景（一句话说明）</span>
+        <input type="text" class="input" id="mScene" placeholder="什么时候点这张卡片？" />
+      </div>
+      <div>
+        <span class="section-label">中英高效版（推荐）</span>
+        <textarea class="textarea" id="mMixed" placeholder="含英文原句触发词 + 中文说明"></textarea>
+      </div>
+      <div>
+        <span class="section-label">纯中文版（选填，留空则自动复用上方）</span>
+        <textarea class="textarea" id="mZh" placeholder="纯中文直白表达"></textarea>
+      </div>
+      <div class="card-actions" style="justify-content:flex-end;margin-top:4px;">
+        <button type="button" class="btn btn-sm" id="mCancelBtn">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="mSaveBtn">保存卡片</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const fetcher = (window.sidecar && window.sidecar.fetch) ? window.sidecar.fetch : fetch;
+  let state = { langMode: "mixed", genEngine: "gemini-4-hydrogen-low", useContext: true, favorites: [], cards: [] };
+  let activeTab = "generate";
+  let activeCat = "全部";
+  let searchQuery = "";
+  const expandedIds = new Set();
+  let genResult = null;
+  let genStyle = "delusional";
+
+  const VALVES = [
+    {
+      id: "vocab",
+      label: "词穷破冰",
+      mixed: "I lack the vocabulary to describe what I want. 先充当专业词汇翻译官，列出对应行业概念与方向，不要急着动手。",
+      zh: "我缺少专业词汇来准确描述想要的效果，请先充当翻译官列出行业准确概念与方向，先别急着动手。"
+    },
+    {
+      id: "reframe",
+      label: "Reframe 换坐标系",
+      mixed: "Reframe this request before doing any work: map vague words to proper domain concepts and show 2-3 distinct interpretations.",
+      zh: "动手前先重述需求：把含糊表述映射到专业概念上，给出 2-3 种理解方向及取舍。"
+    },
+    {
+      id: "sharpen",
+      label: "Sharpen 锐化标准",
+      mixed: "Do not execute yet. Sharpen this into a specialist-grade brief with unstated constraints, edge cases, and empirical acceptance criteria.",
+      zh: "先不执行。请把需求锐化成专家级任务书：补齐前提约束、边界情况与可实测的验收标准。"
+    },
+    {
+      id: "restate",
+      label: "复述验真",
+      mixed: "Before writing any code, restate my goal, core problem, and what we are NOT doing in your own words. Wait for confirmation.",
+      zh: "写代码前先用你自己的话复述最终目标、核心问题与明确不做什么，等我确认再动手。"
+    }
+  ];
+
+  const GOALS = [
+    { id: "none", label: "不加妄想目标", mixed: "", zh: "" },
+    { id: "100x", label: "提速 100 倍", mixed: "Make this 100x faster. 禁止表面微调，直接找数量级结构优化方案。", zh: "把这个提速 100 倍。不要做表面微调，直接找能带来数量级提速的结构方案。" },
+    { id: "half", label: "删一半代码", mixed: "Delete half the codebase without breaking anything.", zh: "在不破坏任何现有功能的前提下，尝试删掉一半代码。" },
+    { id: "proptest", label: "转性质测试", mixed: "Turn every bug we've ever fixed (and this failure mode) into a property test so it cannot regress silently.", zh: "把这类故障变成自动覆盖边界条件的性质测试，从机制上杜绝静默复发。" },
+    { id: "invariants", label: "找隐含假设反例", mixed: "Find all implicit invariants, formally prove them or find concrete counterexamples.", zh: "找出所有没明说但默认成立的前提假设，要么严格证明，要么找出打穿它的具体反例。" },
+    { id: "redteam", label: "红队找 3 个暗坑", mixed: "Assume this implementation is silently wrong in at least 3 ways. Act as an adversary and find concrete breaking inputs.", zh: "先假设当前方案至少藏着 3 个不会报错但结果不对的暗坑，扮演攻击者找出具体反例。" },
+    { id: "zeroconfig", label: "零配置启动", mixed: "Make this runnable with zero configuration—delete any setting that can be safely inferred.", zh: "改造成零配置直接跑通，凡能安全自动推断的设置项全部砍掉。" }
+  ];
+
+  const GUARDS = [
+    { id: "empirical", label: "Be Empirical 实证交卷", mixed: "Be empirical. Prove empirically with before/after measurements, real outputs, or reproducible tests.", zh: "全程讲实证，必须拿出修改前后的实测对比数据、真实输出或可复现验证结果。" },
+    { id: "dryrun", label: "先出清单再删除", mixed: "先不要直接删除文件：先列删减清单与影响范围，等我确认后再执行。", zh: "先不要直接删除文件：先列删减清单与影响范围，等我确认后再执行。" },
+    { id: "clean", label: "拒绝丑陋补丁", mixed: "Keep the architecture clean and linear—do not pile on ugly hacks just to pass tests.", zh: "保持结构干净线性，禁止为了凑过测试而堆砌丑陋补丁。" }
+  ];
+
+  const bState = { valves: new Set(), goal: "100x", guards: new Set(["empirical"]) };
+
+  function escapeHtml(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  async function api(url, method, body) {
+    const opts = { method: method || "GET", headers: {} };
+    let targetUrl = url;
+    if (body !== undefined) {
+      const serialized = JSON.stringify(body);
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = serialized;
+      const encoded = encodeURIComponent(serialized);
+      if (encoded.length <= 16000) {
+        const sep = url.includes("?") ? "&" : "?";
+        targetUrl = url + sep + "payload=" + encoded;
+      }
+    }
+    const res = await fetcher(targetUrl, opts);
+    if (!res.ok) {
+      return { ok: false, error: "请求失败 (" + res.status + ")" };
+    }
+    return await res.json();
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+  }
+
+  async function sendToChat(btn, text) {
+    const orig = btn.textContent;
+    btn.disabled = true;
+    try {
+      if (window.sidecar && window.sidecar.agent && typeof window.sidecar.agent.sendMessage === "function" && window.sidecar.conversationId) {
+        btn.textContent = "发送中…";
+        await window.sidecar.agent.sendMessage(text);
+        btn.textContent = "已直发 ✓";
+        showToast("已发送到当前对话");
+      } else {
+        const ok = await copyText(text);
+        btn.textContent = ok ? "已复制" : "失败";
+        showToast(ok ? "已复制（请在对话粘贴）" : "复制失败");
+      }
+    } catch {
+      const ok = await copyText(text);
+      btn.textContent = ok ? "已复制" : "失败";
+      showToast(ok ? "已复制（请在对话粘贴）" : "发送失败");
+    } finally {
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.disabled = false;
+      }, 1300);
+    }
+  }
+
+  function cardText(card) {
+    return state.langMode === "zh" ? (card.promptZh || card.promptMixed) : (card.promptMixed || card.promptZh);
+  }
+
+  function renderLangSeg() {
+    document.querySelectorAll("#langSeg button").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lang === state.langMode);
+    });
+  }
+
+  function renderCategories() {
+    const cats = ["全部", "★ 收藏", "意图对齐", "妄想目标", "实证与排雷", "规则审计", "延伸野心", "自定义"];
+    const el = document.getElementById("catPills");
+    el.innerHTML = cats.map((c) => `<button type="button" class="pill ${activeCat === c ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
+  }
+
+  function renderCards() {
+    const q = searchQuery.trim().toLowerCase();
+    const list = state.cards.filter((c) => {
+      if (activeCat === "★ 收藏" && !c.isFavorite) return false;
+      if (activeCat !== "全部" && activeCat !== "★ 收藏" && c.category !== activeCat) return false;
+      if (!q) return true;
+      const hay = [c.title, c.scene, c.category, c.promptMixed, c.promptZh, ...(c.tags || [])].join(" ").toLowerCase();
+      return hay.includes(q);
+    });
+
+    const el = document.getElementById("cardList");
+    if (!list.length) {
+      el.innerHTML = '<div class="empty">没有匹配的卡片，试试切换分类或点右上角「+ 新建」。</div>';
+    } else {
+      el.innerHTML = list.map((c) => {
+        const txt = cardText(c);
+        const isExp = expandedIds.has(c.id);
+        const isLong = txt.length > 180 || txt.split("\n").length > 4;
+        return `
+          <div class="card" data-id="${escapeHtml(c.id)}">
+            <div class="card-top">
+              <div>
+                <div class="card-title">${escapeHtml(c.title)}</div>
+                <div style="margin-top:3px;">
+                  <span class="badge">${escapeHtml(c.category)}</span>
+                  ${c.isCustom ? '<span class="badge">自定义</span>' : (c.isEdited ? '<span class="badge">已改</span>' : '')}
+                </div>
+              </div>
+              <button type="button" class="fav-btn ${c.isFavorite ? "on" : ""}" data-act="fav" title="收藏">${c.isFavorite ? "★" : "☆"}</button>
+            </div>
+            ${c.scene ? `<div class="card-scene">${escapeHtml(c.scene)}</div>` : ""}
+            <div class="prompt-box ${isExp ? "expanded" : ""}">${escapeHtml(txt)}</div>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-act="send">直发对话</button>
+              <button type="button" class="btn btn-sm" data-act="copy">复制</button>
+              <button type="button" class="btn btn-sm" data-act="to-builder">送入拼装</button>
+              ${isLong ? `<button type="button" class="btn btn-sm" data-act="expand">${isExp ? "收起" : "展开"}</button>` : ""}
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-sm" data-act="edit">编辑</button>
+              <button type="button" class="btn btn-sm" data-act="del">${c.builtin ? "隐藏" : "删除"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+    document.getElementById("countInfo").textContent = `共 ${state.cards.length} 张 · 收藏 ${state.favorites.length}`;
+  }
+
+  function renderBuilderPills() {
+    document.getElementById("bValves").innerHTML = VALVES.map((v) =>
+      `<button type="button" class="pill ${bState.valves.has(v.id) ? "active" : ""}" data-valve="${v.id}">${escapeHtml(v.label)}</button>`
+    ).join("");
+    document.getElementById("bGoals").innerHTML = GOALS.map((g) =>
+      `<button type="button" class="pill ${bState.goal === g.id ? "active" : ""}" data-goal="${g.id}">${escapeHtml(g.label)}</button>`
+    ).join("");
+    document.getElementById("bGuards").innerHTML = GUARDS.map((g) =>
+      `<button type="button" class="pill ${bState.guards.has(g.id) ? "active" : ""}" data-guard="${g.id}">${escapeHtml(g.label)}</button>`
+    ).join("");
+  }
+
+  function updateBuilderPreview() {
+    const modeKey = state.langMode === "zh" ? "zh" : "mixed";
+    const parts = [];
+    const target = document.getElementById("bTarget").value.trim();
+    if (target) parts.push(`【目标】${target}`);
+    VALVES.forEach((v) => {
+      if (bState.valves.has(v.id)) parts.push(v[modeKey]);
+    });
+    const goal = GOALS.find((g) => g.id === bState.goal);
+    if (goal && goal[modeKey]) parts.push(goal[modeKey]);
+    GUARDS.forEach((g) => {
+      if (bState.guards.has(g.id)) parts.push(g[modeKey]);
+    });
+    document.getElementById("bPreview").value = parts.join("\n\n");
+  }
+
+  function openModal(card) {
+    document.getElementById("modalTitle").textContent = card && card.id ? "编辑提示词卡片" : "新建提示词卡片";
+    document.getElementById("mId").value = (card && card.id) || "";
+    document.getElementById("mTitle").value = (card && card.title) || "";
+    document.getElementById("mCategory").value = (card && card.category) || "自定义";
+    document.getElementById("mScene").value = (card && card.scene) || "";
+    document.getElementById("mMixed").value = (card && card.promptMixed) || "";
+    document.getElementById("mZh").value = (card && card.promptZh) || "";
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  function engineLabel(id) {
+    if (id === "gemini-4-hydrogen-low") return "Gemini 4 Hydrogen";
+    if (id === "gemini-4-neon-low") return "Gemini 4 Neon";
+    if (id === "gemini-4-carbon-low") return "Gemini 4 Carbon";
+    if (id === "claude-sonnet-5-5-low") return "Claude Sonnet 5.5";
+    return "本地模板";
+  }
+
+  function renderGenerateResult() {
+    const box = document.getElementById("gResultBox");
+    if (!genResult || !genResult.ok) {
+      box.style.display = "none";
+      return;
+    }
+    box.style.display = "flex";
+    const metaEl = document.getElementById("gMeta");
+    if (genResult.isFallback) {
+      metaEl.textContent = `⚠️ 模型调用失败已降级本地模板（${genResult.fallbackReason || "超时"}）· 场景：${genResult.detectedScene}`;
+    } else if (genResult.engineUsed === "local") {
+      metaEl.textContent = `⚡ 本地模板 · 场景：${genResult.detectedScene} · ${genResult.reason}`;
+    } else {
+      const sec = ((genResult.durationMs || 0) / 1000).toFixed(1);
+      const ctxTag = genResult.contextUsed ? ` · 📎 已结合 ${genResult.contextTurns} 条对话记录` : "";
+      metaEl.textContent = `🤖 ${engineLabel(genResult.engineUsed)} (${sec}s)${ctxTag} · 场景：${genResult.detectedScene} · ${genResult.reason}`;
+    }
+    const order = ["delusional", "align", "redteam"];
+    document.getElementById("gStylePills").innerHTML = order.map((k) => {
+      const v = genResult.variants[k];
+      const rec = genResult.recommendedStyle === k ? " (推荐)" : "";
+      return `<button type="button" class="pill ${genStyle === k ? "active" : ""}" data-gstyle="${k}">${escapeHtml(v.label + rec)}</button>`;
+    }).join("");
+    const activeVar = genResult.variants[genStyle] || genResult.variants.delusional;
+    const modeKey = state.langMode === "zh" ? "zh" : "mixed";
+    document.getElementById("gPreview").value = activeVar[modeKey] || activeVar.mixed;
+  }
+
+  function applyState(next) {
+    if (!next || !next.ok) return;
+    state = next;
+    if (state.genEngine) {
+      document.getElementById("gEngineSelect").value = state.genEngine;
+    }
+    if (typeof state.useContext === "boolean") {
+      document.getElementById("gUseContext").checked = state.useContext;
+    }
+    renderLangSeg();
+    renderCategories();
+    renderCards();
+    updateBuilderPreview();
+    renderGenerateResult();
+  }
+
+  // Event bindings
+  document.getElementById("langSeg").addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button[data-lang]");
+    if (!btn) return;
+    const langMode = btn.dataset.lang;
+    const next = await api("/api/prefs", "POST", { langMode });
+    applyState(next);
+  });
+
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      document.getElementById("generateView").style.display = activeTab === "generate" ? "flex" : "none";
+      document.getElementById("cardsView").style.display = activeTab === "cards" ? "flex" : "none";
+      document.getElementById("builderView").style.display = activeTab === "builder" ? "flex" : "none";
+    });
+  });
+
+  let isGenerating = false;
+  async function runGenerate() {
+    if (isGenerating) return;
+    const rawPrompt = (document.getElementById("gInput").value || "").trim();
+    if (!rawPrompt) return showToast("请先输入一句简单需求");
+    const engine = document.getElementById("gEngineSelect").value || "gemini-4-hydrogen-low";
+    const btn = document.getElementById("gRunBtn");
+    isGenerating = true;
+    btn.disabled = true;
+    let sec = 0;
+    btn.textContent = engine === "local" ? "生成中…" : "⏳ 生成中 (0s)…";
+    const timer = engine === "local" ? null : setInterval(() => {
+      sec += 1;
+      btn.textContent = `⏳ 生成中 (${sec}s)…`;
+    }, 1000);
+    try {
+      const res = await api("/api/generate", "POST", {
+        rawPrompt,
+        engine,
+        useContext: document.getElementById("gUseContext").checked,
+        conversationId: (window.sidecar && window.sidecar.conversationId) || ""
+      });
+      if (!res.ok) return showToast(res.error || "生成失败");
+      genResult = res;
+      genStyle = res.recommendedStyle || "delusional";
+      renderGenerateResult();
+    } catch {
+      showToast("生成请求失败，可切换本地模板重试");
+    } finally {
+      if (timer) clearInterval(timer);
+      isGenerating = false;
+      btn.disabled = false;
+      btn.textContent = "✨ 生成";
+    }
+  }
+
+  document.getElementById("gEngineSelect").addEventListener("change", async (ev) => {
+    const next = await api("/api/prefs", "POST", { genEngine: ev.target.value });
+    applyState(next);
+  });
+  document.getElementById("gUseContext").addEventListener("change", async (ev) => {
+    const next = await api("/api/prefs", "POST", { useContext: ev.target.checked });
+    applyState(next);
+  });
+
+  document.getElementById("gRunBtn").addEventListener("click", runGenerate);
+  document.getElementById("gInput").addEventListener("keydown", (ev) => {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+      ev.preventDefault();
+      runGenerate();
+    }
+  });
+  document.getElementById("gClearBtn").addEventListener("click", () => {
+    document.getElementById("gInput").value = "";
+    genResult = null;
+    renderGenerateResult();
+  });
+  document.getElementById("gExamples").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-ex]");
+    if (!btn) return;
+    document.getElementById("gInput").value = btn.dataset.ex;
+    runGenerate();
+  });
+  document.getElementById("gStylePills").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-gstyle]");
+    if (!btn) return;
+    genStyle = btn.dataset.gstyle;
+    renderGenerateResult();
+  });
+  document.getElementById("gSendBtn").addEventListener("click", async (ev) => {
+    const txt = document.getElementById("gPreview").value.trim();
+    if (!txt) return showToast("内容为空");
+    await sendToChat(ev.target, txt);
+  });
+  document.getElementById("gCopyBtn").addEventListener("click", async () => {
+    const txt = document.getElementById("gPreview").value.trim();
+    if (!txt) return showToast("内容为空");
+    const ok = await copyText(txt);
+    showToast(ok ? "已复制到剪贴板" : "复制失败");
+  });
+  document.getElementById("gSaveBtn").addEventListener("click", () => {
+    if (!genResult) return showToast("请先生成提示词");
+    const v = genResult.variants[genStyle] || genResult.variants.delusional;
+    const raw = document.getElementById("gInput").value.trim();
+    openModal({
+      title: raw.slice(0, 20),
+      category: genResult.detectedCategory || "自定义",
+      scene: raw.slice(0, 60),
+      promptMixed: v.mixed,
+      promptZh: v.zh
+    });
+  });
+  document.getElementById("gAiBtn").addEventListener("click", async (ev) => {
+    if (!genResult || !genResult.aiDeepRewrite) return showToast("请先生成提示词");
+    const modeKey = state.langMode === "zh" ? "zh" : "mixed";
+    await sendToChat(ev.target, genResult.aiDeepRewrite[modeKey]);
+  });
+
+  document.getElementById("searchInput").addEventListener("input", (ev) => {
+    searchQuery = ev.target.value || "";
+    renderCards();
+  });
+
+  document.getElementById("catPills").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-cat]");
+    if (!btn) return;
+    activeCat = btn.dataset.cat;
+    renderCategories();
+    renderCards();
+  });
+
+  document.getElementById("cardList").addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button[data-act]");
+    if (!btn) return;
+    const cardEl = btn.closest(".card");
+    const id = cardEl && cardEl.dataset.id;
+    const card = state.cards.find((c) => c.id === id);
+    if (!card) return;
+    const act = btn.dataset.act;
+
+    if (act === "fav") {
+      applyState(await api("/api/toggle-favorite", "POST", { id }));
+    } else if (act === "send") {
+      await sendToChat(btn, cardText(card));
+    } else if (act === "copy") {
+      const ok = await copyText(cardText(card));
+      showToast(ok ? "已复制到剪贴板" : "复制失败");
+    } else if (act === "expand") {
+      if (expandedIds.has(id)) expandedIds.delete(id);
+      else expandedIds.add(id);
+      renderCards();
+    } else if (act === "edit") {
+      openModal(card);
+    } else if (act === "del") {
+      applyState(await api("/api/delete-card", "POST", { id }));
+      showToast(card.builtin ? "已隐藏内置卡片（点底部“恢复内置”可找回）" : "已删除卡片");
+    } else if (act === "to-builder") {
+      document.getElementById("bTarget").value = cardText(card);
+      document.querySelector('.tab-btn[data-tab="builder"]').click();
+      updateBuilderPreview();
+      showToast("已送入拼装器");
+    }
+  });
+
+  document.getElementById("bTarget").addEventListener("input", updateBuilderPreview);
+  document.getElementById("bValves").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-valve]");
+    if (!btn) return;
+    const id = btn.dataset.valve;
+    if (bState.valves.has(id)) bState.valves.delete(id);
+    else bState.valves.add(id);
+    renderBuilderPills();
+    updateBuilderPreview();
+  });
+  document.getElementById("bGoals").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-goal]");
+    if (!btn) return;
+    bState.goal = btn.dataset.goal;
+    renderBuilderPills();
+    updateBuilderPreview();
+  });
+  document.getElementById("bGuards").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-guard]");
+    if (!btn) return;
+    const id = btn.dataset.guard;
+    if (bState.guards.has(id)) bState.guards.delete(id);
+    else bState.guards.add(id);
+    renderBuilderPills();
+    updateBuilderPreview();
+  });
+
+  document.getElementById("bSendBtn").addEventListener("click", async (ev) => {
+    const txt = document.getElementById("bPreview").value.trim();
+    if (!txt) return showToast("拼装结果为空");
+    await sendToChat(ev.target, txt);
+  });
+  document.getElementById("bCopyBtn").addEventListener("click", async () => {
+    const txt = document.getElementById("bPreview").value.trim();
+    if (!txt) return showToast("拼装结果为空");
+    const ok = await copyText(txt);
+    showToast(ok ? "已复制到剪贴板" : "复制失败");
+  });
+  document.getElementById("bSaveBtn").addEventListener("click", () => {
+    const txt = document.getElementById("bPreview").value.trim();
+    if (!txt) return showToast("请先拼装内容");
+    openModal({
+      title: "",
+      category: "自定义",
+      scene: document.getElementById("bTarget").value.trim().slice(0, 60),
+      promptMixed: state.langMode === "mixed" ? txt : "",
+      promptZh: state.langMode === "zh" ? txt : ""
+    });
+  });
+
+  document.getElementById("newCardBtn").addEventListener("click", () => openModal(null));
+  document.getElementById("mCancelBtn").addEventListener("click", closeModal);
+  document.getElementById("modalBackdrop").addEventListener("click", (ev) => {
+    if (ev.target.id === "modalBackdrop") closeModal();
+  });
+  document.getElementById("mSaveBtn").addEventListener("click", async () => {
+    const payload = {
+      id: document.getElementById("mId").value,
+      title: document.getElementById("mTitle").value,
+      category: document.getElementById("mCategory").value,
+      scene: document.getElementById("mScene").value,
+      promptMixed: document.getElementById("mMixed").value,
+      promptZh: document.getElementById("mZh").value
+    };
+    const next = await api("/api/save-card", "POST", payload);
+    if (!next.ok) return showToast(next.error || "保存失败");
+    applyState(next);
+    closeModal();
+    showToast("已保存到本地");
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", async () => {
+    const ok = await copyText(JSON.stringify(state.cards, null, 2));
+    showToast(ok ? "已复制全部卡片 JSON 备份" : "导出失败");
+  });
+  document.getElementById("resetBtn").addEventListener("click", async () => {
+    applyState(await api("/api/reset-builtins", "POST", {}));
+    showToast("已恢复全部内置卡片");
+  });
+
+  // Init
+  document.getElementById("gCtxHint").textContent = (window.sidecar && window.sidecar.conversationId)
+    ? "（已关联当前窗口）"
+    : "（当前无活跃对话）";
+  renderBuilderPills();
+  api("/api/state", "GET").then(applyState).catch(() => {
+    document.getElementById("countInfo").textContent = "连接失败";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "display_name": "许愿提示词",
+  "description": "输入简单需求一键生成 @poteto 许愿式与实证驱动提示词，支持按场景速查、积木式拼装与自定义卡片本地持久化。",
+  "command": "node",
+  "args": ["server.mjs"],
+  "restart_policy": "on-failure",
+  "has_web_ui": true,
+  "ui_config": {
+    "views": [
+      {
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE",
+        "path": "/",
+        "title": "许愿提示词"
+      }
+    ]
+  }
+}
