@@ -3,58 +3,94 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>许愿提示词</title>
+<meta name="description" content="基于 @poteto 许愿式与实证驱动工程方法论打造的 Antigravity 右侧常驻提示词工作台：三段式激进实证、破词穷专家词典、红队排雷与过夜蜂群自治。" />
+<title>许愿提示词工作台 (@poteto 100x)</title>
 <script src="/preload.js"></script>
 <style>
   :root {
-    --bg: var(--background, #ffffff);
-    --ink: var(--foreground, #18181b);
-    --surface: var(--card, var(--background, #ffffff));
-    --muted-bg: var(--muted, color-mix(in srgb, var(--ink) 5%, var(--bg)));
-    --line: var(--border, color-mix(in srgb, var(--ink) 12%, var(--bg)));
-    --ink-soft: var(--muted-foreground, color-mix(in srgb, var(--ink) 56%, var(--bg)));
-    --cta: var(--primary, var(--accent, #2563eb));
+    --bg: var(--background, #f8fafc);
+    --surface: var(--card, #ffffff);
+    --surface-raised: color-mix(in srgb, var(--surface) 92%, #f1f5f9);
+    --ink: var(--foreground, #0f172a);
+    --ink-soft: var(--muted-foreground, #475569);
+    --ink-faint: color-mix(in srgb, var(--ink) 42%, var(--bg));
+    --muted-bg: var(--muted, #f1f5f9);
+    --line: var(--border, #e2e8f0);
+    --line-strong: color-mix(in srgb, var(--ink) 22%, var(--bg));
+    --cta: var(--primary, #1d4ed8);
+    --cta-hover: color-mix(in srgb, var(--cta) 88%, #000000);
     --cta-fg: var(--primary-foreground, #ffffff);
-    --sel-bg: color-mix(in srgb, var(--cta) 12%, var(--surface));
-    --sel-border: color-mix(in srgb, var(--cta) 45%, var(--line));
+    --sel-bg: color-mix(in srgb, var(--cta) 10%, var(--surface));
+    --sel-border: color-mix(in srgb, var(--cta) 42%, var(--line));
     --sel-ink: var(--cta);
-    --amber-bg: #fef3c7;
-    --amber-ink: #b45309;
-    --code-bg: #181c20;
-    --code-ink: #e5edf4;
+    --ok-bg: #ecfdf5;
+    --ok-ink: #047857;
+    --ok-border: #a7f3d0;
+    --warn-bg: #fffbeb;
+    --warn-ink: #b45309;
+    --warn-border: #fde68a;
+    --danger-ink: #be123c;
+    --code-bg: #0f172a;
+    --code-ink: #f1f5f9;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
+    --radius-sm: 6px;
+    --radius-md: 9px;
+    --radius-lg: 12px;
   }
+
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: var(--background, #15191d);
+      --bg: var(--background, #11151a);
+      --surface: var(--card, #171c23);
+      --surface-raised: color-mix(in srgb, var(--surface) 88%, #26303d);
       --ink: var(--foreground, #eef2f6);
-      --surface: var(--card, color-mix(in srgb, var(--ink) 4%, var(--bg)));
-      --muted-bg: var(--muted, color-mix(in srgb, var(--ink) 8%, var(--bg)));
-      --line: var(--border, color-mix(in srgb, var(--ink) 14%, var(--bg)));
-      --ink-soft: var(--muted-foreground, color-mix(in srgb, var(--ink) 62%, var(--bg)));
-      --cta: var(--primary, var(--accent, #3b82f6));
+      --ink-soft: var(--muted-foreground, #94a3b8);
+      --ink-faint: color-mix(in srgb, var(--ink) 45%, var(--bg));
+      --muted-bg: var(--muted, #1e252f);
+      --line: var(--border, #283240);
+      --line-strong: color-mix(in srgb, var(--ink) 26%, var(--bg));
+      --cta: var(--primary, #3b82f6);
+      --cta-hover: color-mix(in srgb, var(--cta) 88%, #ffffff);
       --cta-fg: var(--primary-foreground, #ffffff);
-      --sel-bg: color-mix(in srgb, var(--cta) 20%, var(--surface));
-      --sel-border: color-mix(in srgb, var(--cta) 55%, var(--line));
-      --sel-ink: color-mix(in srgb, var(--cta) 85%, #ffffff);
-      --amber-bg: #3b2a10;
-      --amber-ink: #fbbf24;
-      --code-bg: #101418;
-      --code-ink: #dbe4ec;
+      --sel-bg: color-mix(in srgb, var(--cta) 18%, var(--surface));
+      --sel-border: color-mix(in srgb, var(--cta) 52%, var(--line));
+      --sel-ink: color-mix(in srgb, var(--cta) 82%, #ffffff);
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-ink: #34d399;
+      --ok-border: rgba(52, 211, 153, 0.34);
+      --warn-bg: rgba(245, 158, 11, 0.15);
+      --warn-ink: #fbbf24;
+      --warn-border: rgba(251, 191, 36, 0.34);
+      --danger-ink: #fb7185;
+      --code-bg: #0b0e12;
+      --code-ink: #e2e8f0;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.38);
     }
   }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--ink); }
   body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif);
-    font-size: 13px;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+    font-size: 12.5px;
     line-height: 1.5;
+    display: flex;
+    justify-content: center;
+  }
+
+  .workbench {
+    width: 100%;
+    max-width: 780px;
+    height: 100%;
     display: flex;
     flex-direction: column;
     padding: 10px;
     gap: 8px;
   }
+
+  /* Header */
   .header {
     display: flex;
     align-items: center;
@@ -62,66 +98,94 @@
     gap: 6px;
     flex-shrink: 0;
   }
-  .brand {
-    font-weight: 700;
-    font-size: 14px;
+  .brand-wrap {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 6px;
+    min-width: 0;
+  }
+  .brand-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--warn-bg);
+    color: var(--warn-ink);
+    border: 1px solid var(--warn-border);
     white-space: nowrap;
   }
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    flex-shrink: 0;
   }
+
   .seg {
     display: inline-flex;
     border: 1px solid var(--line);
     border-radius: 7px;
     overflow: hidden;
     background: var(--muted-bg);
+    padding: 1px;
   }
   .seg button {
     border: none;
     background: transparent;
     color: var(--ink-soft);
     font-size: 11px;
-    padding: 3px 8px;
+    padding: 3px 7px;
+    border-radius: 5px;
     cursor: pointer;
     font-weight: 500;
+    transition: background 0.14s ease, color 0.14s ease;
   }
   .seg button.active {
     background: var(--surface);
     color: var(--ink);
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    box-shadow: var(--shadow-sm);
   }
+
+  /* Buttons */
   .btn {
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
     border-radius: 7px;
     padding: 4px 9px;
-    font-size: 12px;
+    font-size: 11.5px;
     cursor: pointer;
     font-weight: 500;
     white-space: nowrap;
-    transition: border-color 0.14s ease, background 0.14s ease;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.14s ease, background 0.14s ease, transform 0.08s ease;
   }
-  .btn:hover { border-color: var(--cta); }
-  .btn:disabled { opacity: 0.6; cursor: wait; }
+  .btn:hover { border-color: var(--line-strong); background: var(--surface-raised); }
+  .btn:active { transform: translateY(0.5px); }
+  .btn:disabled { opacity: 0.58; cursor: wait; }
   .btn-primary {
     background: var(--cta);
     color: var(--cta-fg);
     border-color: var(--cta);
+    font-weight: 600;
   }
-  .btn-primary:hover { opacity: 0.92; }
+  .btn-primary:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
   .btn-sm { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+  .btn-ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--ink-soft); }
+  .btn-ghost:hover { background: var(--muted-bg); border-color: var(--line); color: var(--ink); }
+
+  /* 4-Tab Navigation */
   .tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 6px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
     flex-shrink: 0;
   }
   .tab-btn {
@@ -129,16 +193,25 @@
     background: var(--muted-bg);
     color: var(--ink-soft);
     border-radius: 8px;
-    padding: 6px 10px;
-    font-size: 12.5px;
+    padding: 6px 4px;
+    font-size: 11.5px;
     font-weight: 600;
     cursor: pointer;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: all 0.14s ease;
   }
+  .tab-btn:hover { color: var(--ink); border-color: var(--line-strong); }
   .tab-btn.active {
     background: var(--sel-bg);
     border-color: var(--sel-border);
     color: var(--sel-ink);
+    box-shadow: var(--shadow-sm);
   }
+
+  /* Scrollable Main Area */
   .main {
     flex: 1;
     min-height: 0;
@@ -148,26 +221,64 @@
     gap: 8px;
     padding-right: 2px;
   }
+  .main::-webkit-scrollbar { width: 5px; }
+  .main::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 999px; }
+
+  /* Blocks & Inputs */
+  .block {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    box-shadow: var(--shadow-sm);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .section-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    display: block;
+  }
+  .hint-text {
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+
   .search-input, .input, .textarea, .select {
     width: 100%;
     border: 1px solid var(--line);
-    background: var(--surface);
+    background: var(--bg);
     color: var(--ink);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     padding: 7px 9px;
-    font-size: 12.5px;
+    font-size: 12px;
     font-family: inherit;
     outline: none;
+    transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
   .search-input:focus, .input:focus, .textarea:focus, .select:focus {
     border-color: var(--cta);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--cta) 16%, transparent);
   }
-  .textarea { resize: vertical; min-height: 66px; line-height: 1.45; }
+  .textarea { resize: vertical; min-height: 68px; line-height: 1.5; }
+  .textarea-mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "PingFang SC", monospace;
+    font-size: 11.8px;
+  }
+
+  /* Pills */
   .pills {
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    flex-shrink: 0;
   }
   .pill {
     border: 1px solid var(--line);
@@ -178,22 +289,106 @@
     font-size: 11px;
     cursor: pointer;
     user-select: none;
+    transition: all 0.12s ease;
   }
+  .pill:hover { border-color: var(--line-strong); color: var(--ink); }
   .pill.active {
     background: var(--sel-bg);
     border-color: var(--sel-border);
     color: var(--sel-ink);
     font-weight: 600;
   }
-  .card {
+  .pill-recipe {
+    background: var(--muted-bg);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Prompt Power Meter (战力体检仪) */
+  .power-panel {
     border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 10px;
-    padding: 10px;
+    background: var(--muted-bg);
+    border-radius: var(--radius-md);
+    padding: 8px 9px;
     display: flex;
     flex-direction: column;
     gap: 6px;
   }
+  .power-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11px;
+  }
+  .power-score-badge {
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .power-score-high { background: var(--ok-bg); color: var(--ok-ink); border: 1px solid var(--ok-border); }
+  .power-score-mid { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+  .power-score-low { background: var(--surface); color: var(--ink-soft); border: 1px solid var(--line); }
+
+  .power-bar-track {
+    width: 100%;
+    height: 5px;
+    background: var(--line);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .power-bar-fill {
+    height: 100%;
+    background: var(--cta);
+    border-radius: 999px;
+    transition: width 0.22s ease, background 0.22s ease;
+  }
+  .power-bar-fill.full { background: var(--ok-ink); }
+
+  .dim-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .dim-chip {
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.12s ease;
+  }
+  .dim-chip.ok {
+    background: var(--ok-bg);
+    color: var(--ok-ink);
+    border-color: var(--ok-border);
+    cursor: default;
+  }
+  .dim-chip.missing:hover {
+    border-color: var(--cta);
+    color: var(--cta);
+    background: var(--sel-bg);
+  }
+
+  /* Cards */
+  .card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color 0.14s ease;
+  }
+  .card:hover { border-color: var(--line-strong); }
   .card-top {
     display: flex;
     align-items: flex-start;
@@ -202,17 +397,31 @@
   }
   .card-title {
     font-weight: 600;
-    font-size: 13px;
+    font-size: 12.8px;
     line-height: 1.35;
+  }
+  .badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 3px;
   }
   .badge {
     display: inline-block;
-    font-size: 10.5px;
+    font-size: 10px;
     padding: 1px 6px;
     border-radius: 5px;
     background: var(--muted-bg);
     color: var(--ink-soft);
-    margin-right: 4px;
+    font-weight: 500;
+  }
+  .badge-source {
+    background: var(--sel-bg);
+    color: var(--sel-ink);
+  }
+  .badge-warn {
+    background: var(--warn-bg);
+    color: var(--warn-ink);
   }
   .fav-btn {
     border: none;
@@ -221,24 +430,56 @@
     font-size: 15px;
     cursor: pointer;
     line-height: 1;
-    padding: 2px;
+    padding: 2px 4px;
   }
   .fav-btn.on { color: #f59e0b; }
   .card-scene {
-    font-size: 12px;
+    font-size: 11.5px;
     color: var(--ink-soft);
+  }
+  .slot-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+  }
+  .slot-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .slot-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--warn-ink);
+    white-space: nowrap;
+  }
+  .slot-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--warn-border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 5px;
+    padding: 3px 6px;
+    font-size: 11px;
+    outline: none;
   }
   .prompt-box {
     background: var(--muted-bg);
     border: 1px solid var(--line);
     border-radius: 7px;
-    padding: 7px 8px;
+    padding: 7px 9px;
     font-size: 11.5px;
     white-space: pre-wrap;
     word-break: break-word;
-    max-height: 108px;
+    max-height: 112px;
     overflow: hidden;
     position: relative;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "PingFang SC", monospace;
   }
   .prompt-box.expanded { max-height: none; }
   .card-actions {
@@ -248,37 +489,69 @@
     align-items: center;
   }
   .spacer { flex: 1; }
-  .section-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--ink-soft);
-    margin-bottom: 4px;
-    display: block;
-  }
-  .block {
+
+  /* Vocabulary Dictionary Cards */
+  .vocab-contrast {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    font-size: 11.2px;
+    background: var(--muted-bg);
     border: 1px solid var(--line);
-    background: var(--surface);
-    border-radius: 10px;
-    padding: 9px;
+    border-radius: 7px;
+    padding: 6px 8px;
+  }
+  .vocab-bad { color: var(--ink-soft); }
+  .vocab-good { color: var(--ok-ink); font-weight: 500; }
+
+  /* History items */
+  .history-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 4px;
+    max-height: 150px;
+    overflow-y: auto;
   }
+  .history-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    cursor: pointer;
+    font-size: 11.2px;
+    text-align: left;
+  }
+  .history-item:hover { border-color: var(--cta); background: var(--sel-bg); }
+  .history-item-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    color: var(--ink);
+  }
+
+  /* Footer */
   .footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding-top: 4px;
+    padding-top: 5px;
     border-top: 1px solid var(--line);
     flex-shrink: 0;
     font-size: 11px;
     color: var(--ink-soft);
   }
+
+  /* Modals */
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(15, 23, 42, 0.52);
     display: none;
     align-items: center;
     justify-content: center;
@@ -288,179 +561,289 @@
   .modal-backdrop.open { display: flex; }
   .modal {
     width: 100%;
-    max-width: 420px;
+    max-width: 440px;
     max-height: 90vh;
     overflow-y: auto;
-    background: var(--bg);
+    background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 12px;
+    border-radius: var(--radius-lg);
+    padding: 13px;
     display: flex;
     flex-direction: column;
     gap: 8px;
+    box-shadow: var(--shadow-md);
   }
   .modal-title { font-weight: 700; font-size: 14px; }
   .empty {
     text-align: center;
     color: var(--ink-soft);
     padding: 24px 12px;
-    font-size: 12.5px;
+    font-size: 12px;
   }
   .toast {
     position: fixed;
-    bottom: 14px;
+    bottom: 16px;
     left: 50%;
     transform: translateX(-50%);
     background: var(--code-bg);
     color: var(--code-ink);
-    padding: 6px 12px;
+    padding: 6px 13px;
     border-radius: 999px;
-    font-size: 12px;
+    font-size: 11.5px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.18s ease;
-    z-index: 60;
+    z-index: 70;
     white-space: nowrap;
+    box-shadow: var(--shadow-md);
   }
   .toast.show { opacity: 1; }
+
+  @media (max-width: 370px) {
+    .brand-tag { display: none; }
+    .tab-btn { font-size: 11px; padding: 5px 2px; }
+  }
 </style>
 </head>
 <body>
-  <div class="header">
-    <div class="brand">✨ 许愿提示词</div>
-    <div class="header-actions">
-      <div class="seg" id="langSeg" title="切换中英高效版或纯中文直白版">
-        <button type="button" data-lang="mixed" class="active">中英高效</button>
-        <button type="button" data-lang="zh">纯中文</button>
+  <div class="workbench">
+    <header class="header">
+      <div class="brand-wrap">
+        <h1 class="brand-title">许愿提示词</h1>
+        <span class="brand-tag">@poteto 100x</span>
       </div>
-      <button type="button" class="btn btn-primary btn-sm" id="newCardBtn">+ 新建</button>
-    </div>
-  </div>
-
-  <div class="tabs">
-    <button type="button" class="tab-btn active" data-tab="generate">✨ 一键生成</button>
-    <button type="button" class="tab-btn" data-tab="cards">场景速查</button>
-    <button type="button" class="tab-btn" data-tab="builder">积木拼装</button>
-  </div>
-
-  <div class="main" id="generateView">
-    <div class="block">
-      <span class="section-label">输入一句大白话需求，自动生成许愿提示词（Ctrl+Enter 生成）</span>
-      <textarea class="textarea" id="gInput" placeholder="例如：这个视频导出脚本太慢了，帮我优化一下…"></textarea>
-      <div class="pills" id="gExamples">
-        <button type="button" class="pill" data-ex="这个脚本跑太慢了，帮我优化一下">脚本太慢</button>
-        <button type="button" class="pill" data-ex="这个动效不够高级，我说不清想要什么感觉">动效说不清</button>
-        <button type="button" class="pill" data-ex="又出现中文乱码这个老毛病了，修一下">老毛病复发</button>
-        <button type="button" class="pill" data-ex="规则文档越写越长，想帮它瘦身">规则太长</button>
+      <div class="header-actions">
+        <div class="seg" id="langSeg" title="中英混排保留高权重英文触发锚点（效果更稳），纯中文更易直读">
+          <button type="button" id="langMixedBtn" data-lang="mixed" class="active">中英锚点</button>
+          <button type="button" id="langZhBtn" data-lang="zh">纯中文</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="newCardBtn">+ 新建</button>
       </div>
-      <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-soft);cursor:pointer;user-select:none;">
-        <input type="checkbox" id="gUseContext" checked />
-        <span>结合当前对话上下文</span>
-        <span id="gCtxHint" style="font-size:11px;opacity:0.8;"></span>
-      </label>
-      <div class="card-actions">
-        <select class="select" id="gEngineSelect" style="width:auto;flex:1;padding:4px 8px;font-size:11.5px;">
-          <option value="gemini-4-hydrogen-low">Antigravity · Gemini 4 Hydrogen (快速)</option>
-          <option value="gemini-4-neon-low">Antigravity · Gemini 4 Neon (性价比)</option>
-          <option value="gemini-4-carbon-low">Antigravity · Gemini 4 Carbon (最强)</option>
-          <option value="claude-sonnet-5-5-low">Antigravity · Claude Sonnet 5.5</option>
-          <option value="local">本地模板 (0 耗时 / 离线)</option>
-        </select>
-        <button type="button" class="btn btn-primary btn-sm" id="gRunBtn">✨ 生成</button>
-        <button type="button" class="btn btn-sm" id="gClearBtn">清空</button>
+    </header>
+
+    <nav class="tabs" aria-label="主功能切换">
+      <button type="button" class="tab-btn active" id="tabGenerateBtn" data-tab="generate">✨ 许愿生成</button>
+      <button type="button" class="tab-btn" id="tabCardsBtn" data-tab="cards">🗂️ 咒语库</button>
+      <button type="button" class="tab-btn" id="tabBuilderBtn" data-tab="builder">🧱 积木工坊</button>
+      <button type="button" class="tab-btn" id="tabVocabBtn" data-tab="vocab">📖 词典破壁</button>
+    </nav>
+
+    <!-- TAB 1: 一键生成 -->
+    <main class="main" id="generateView">
+      <section class="block">
+        <div class="section-head">
+          <span class="section-label">输入大白话需求 → 一键升级 100x 许愿提示词</span>
+          <span class="hint-text">Ctrl+Enter</span>
+        </div>
+        <textarea class="textarea" id="gInput" placeholder="例如：这个查询接口太慢了帮我优化一下 / 游戏的打击感不够爽但我说不清…"></textarea>
+        <div class="pills" id="gExamples">
+          <button type="button" class="pill" data-ex="这段数据处理跑得太慢了，帮我优化一下">⚡ 提速 100x（禁套缓存）</button>
+          <button type="button" class="pill" data-ex="项目改了很多轮越来越臃肿，到处是以防万一的封装">✂️ 删一半代码</button>
+          <button type="button" class="pill" data-ex="这个交互和动效不够高级丝滑，我说不清想要什么感觉">🎨 质感词穷破冰</button>
+          <button type="button" class="pill" data-ex="同一个边界算错的老 Bug 又复发了，彻底修一下">🛡️ 老毛病转性质测试</button>
+          <button type="button" class="pill" data-ex="我要去睡觉了，把这套重构和测试自动跑通到全绿">🌙 过夜自动驾驶合同</button>
+          <button type="button" class="pill" data-ex="任务涉及前后端和压测好几块，串行做太慢了，并行拆解推进">🐝 SWARM 蜂群冲刺</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11.2px;color:var(--ink-soft);cursor:pointer;user-select:none;">
+          <input type="checkbox" id="gUseContext" checked />
+          <span>结合当前对话上下文</span>
+          <span id="gCtxHint" class="hint-text"></span>
+        </label>
+        <div class="card-actions" style="flex-wrap:nowrap;">
+          <select class="select" id="gEngineSelect" style="min-width:0;flex:1;padding:5px 7px;font-size:11.2px;">
+            <option value="gemini-4-hydrogen-low">Gemini 4 Hydrogen (快速)</option>
+            <option value="gemini-4-neon-low">Gemini 4 Neon (均衡深度)</option>
+            <option value="gemini-4-carbon-low">Gemini 4 Carbon (旗舰推理)</option>
+            <option value="claude-sonnet-5-5-low">Claude Sonnet 5.5</option>
+            <option value="local">⚡ 本地三段式引擎 (0ms 离线)</option>
+          </select>
+          <button type="button" class="btn btn-primary btn-sm" id="gRunBtn">✨ 许愿升级</button>
+          <button type="button" class="btn btn-sm" id="gClearBtn">清空</button>
+        </div>
+      </section>
+
+      <section class="block" id="gResultBox" style="display:none;">
+        <div id="gMeta" class="card-scene" style="font-weight:600;color:var(--ink);"></div>
+        <div class="pills" id="gStylePills"></div>
+
+        <div id="gSuggestedTermsWrap" style="display:none;">
+          <span class="hint-text" style="display:block;margin-bottom:4px;">🔑 本场景高杠杆专家锚点词（点击直接织入下方提示词）：</span>
+          <div class="pills" id="gSuggestedTerms"></div>
+        </div>
+
+        <textarea class="textarea textarea-mono" id="gPreview" style="min-height:158px;"></textarea>
+
+        <!-- 实时五维战力体检仪 -->
+        <div class="power-panel" id="gPowerPanel">
+          <div class="power-top">
+            <span id="gPowerTitle" style="font-weight:600;">提示词战力体检</span>
+            <span class="power-score-badge power-score-high" id="gPowerBadge">100 / 100</span>
+          </div>
+          <div class="power-bar-track"><div class="power-bar-fill" id="gPowerFill" style="width:0%"></div></div>
+          <div class="dim-chips" id="gPowerChips"></div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="gSendBtn">🚀 直发对话</button>
+          <button type="button" class="btn btn-sm" id="gCopyBtn">复制</button>
+          <button type="button" class="btn btn-sm" id="gToBuilderBtn">送入工坊</button>
+          <button type="button" class="btn btn-sm" id="gSaveBtn">存为卡片</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-sm" id="gAiBtn" title="让当前会话的 AI 先只读扫描项目代码，再量身给出 3 套方案">让会话 AI 扫库定制</button>
+        </div>
+      </section>
+
+      <section class="block" id="gHistoryBox" style="display:none;">
+        <div class="section-head">
+          <span class="section-label">最近许愿记录（点击一键回填）</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">清空记录</button>
+        </div>
+        <div class="history-list" id="gHistoryList"></div>
+      </section>
+    </main>
+
+    <!-- TAB 2: 咒语库 -->
+    <section class="main" id="cardsView" style="display:none;" aria-label="场景咒语卡片库">
+      <div class="block" style="padding:8px;">
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索 33+ 咒语：100x、安全绳、过夜合同、@rchen1386、swarm、不变量…" />
+        <div class="pills" id="catPills"></div>
       </div>
-    </div>
+      <div id="cardList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
 
-    <div class="block" id="gResultBox" style="display:none;">
-      <div id="gMeta" class="card-scene" style="font-weight:600;"></div>
-      <div class="pills" id="gStylePills"></div>
-      <textarea class="textarea" id="gPreview" style="min-height:140px;"></textarea>
-      <div class="card-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="gSendBtn">直发对话</button>
-        <button type="button" class="btn btn-sm" id="gCopyBtn">复制</button>
-        <button type="button" class="btn btn-sm" id="gSaveBtn">存为卡片</button>
-        <span class="spacer"></span>
-        <button type="button" class="btn btn-sm" id="gAiBtn" title="让当前对话里的 AI 结合项目上下文深度改写">AI 深度改写</button>
+    <!-- TAB 3: 积木工坊 -->
+    <section class="main" id="builderView" style="display:none;" aria-label="三段式积木拼装工坊">
+      <div class="block">
+        <span class="section-label">⚡ 一键套用大师配方（点击后再按需微调）</span>
+        <div class="pills" id="bRecipes"></div>
       </div>
-    </div>
-  </div>
 
-  <div class="main" id="cardsView" style="display:none;">
-    <input type="text" class="search-input" id="searchInput" placeholder="搜索场景、关键词或英文原句…" />
-    <div class="pills" id="catPills"></div>
-    <div id="cardList" style="display:flex;flex-direction:column;gap:8px;"></div>
-  </div>
-
-  <div class="main" id="builderView" style="display:none;">
-    <div class="block">
-      <span class="section-label">1. 你想解决什么？（可留空，直接拼通用模板）</span>
-      <textarea class="textarea" id="bTarget" placeholder="例如：帮我优化这个视频导出脚本，现在跑一次要 3 分钟…"></textarea>
-    </div>
-
-    <div class="block">
-      <span class="section-label">2. 意图对齐阀门（动手前防跑偏，可多选）</span>
-      <div class="pills" id="bValves"></div>
-    </div>
-
-    <div class="block">
-      <span class="section-label">3. 妄想级目标（拉高上限，单选）</span>
-      <div class="pills" id="bGoals"></div>
-    </div>
-
-    <div class="block">
-      <span class="section-label">4. 实证与安全护栏（可多选）</span>
-      <div class="pills" id="bGuards"></div>
-    </div>
-
-    <div class="block">
-      <span class="section-label">5. 拼装结果预览（可直接微调）</span>
-      <textarea class="textarea" id="bPreview" style="min-height:120px;"></textarea>
-      <div class="card-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="bSendBtn">直发对话</button>
-        <button type="button" class="btn btn-sm" id="bCopyBtn">复制</button>
-        <button type="button" class="btn btn-sm" id="bSaveBtn">存为我的卡片</button>
+      <div class="block">
+        <span class="section-label">1. 具体任务目标（可留空直接拼通用军规）</span>
+        <textarea class="textarea" id="bTarget" placeholder="例如：重构订单导出模块，目前导出 10 万行要 45 秒且内存飙高…"></textarea>
       </div>
-    </div>
+
+      <div class="block">
+        <span class="section-label">2. 意图对齐与破词穷阀门（动手前防跑偏，可多选）</span>
+        <div class="pills" id="bValves"></div>
+      </div>
+
+      <div class="block">
+        <span class="section-label">3. 妄想级量化主目标（拉高搜索上限，单选）</span>
+        <div class="pills" id="bGoals"></div>
+      </div>
+
+      <div class="block">
+        <span class="section-label">4. 反向制衡与反捷径禁令（防凑数字走歪路，可多选）</span>
+        <div class="pills" id="bAntiShortcuts"></div>
+      </div>
+
+      <div class="block">
+        <span class="section-label">5. 铁底线安全绳（Safety Rope — 必选防改坏，可多选）</span>
+        <div class="pills" id="bRopes"></div>
+      </div>
+
+      <div class="block">
+        <span class="section-label">6. 实证交卷与多 Agent 调度（Empirical & Swarm，可多选）</span>
+        <div class="pills" id="bGuards"></div>
+      </div>
+
+      <div class="block">
+        <span class="section-label">7. 拼装结果预览（支持手动改字，下方实时测战力）</span>
+        <textarea class="textarea textarea-mono" id="bPreview" style="min-height:145px;"></textarea>
+
+        <div class="power-panel" id="bPowerPanel">
+          <div class="power-top">
+            <span style="font-weight:600;">拼装战力体检</span>
+            <span class="power-score-badge power-score-high" id="bPowerBadge">100 / 100</span>
+          </div>
+          <div class="power-bar-track"><div class="power-bar-fill" id="bPowerFill" style="width:0%"></div></div>
+          <div class="dim-chips" id="bPowerChips"></div>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="bSendBtn">🚀 直发对话</button>
+          <button type="button" class="btn btn-sm" id="bCopyBtn">复制</button>
+          <button type="button" class="btn btn-sm" id="bSaveBtn">存为我的卡片</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 词典破壁 (Vocabulary = Capability) -->
+    <section class="main" id="vocabView" style="display:none;" aria-label="专家黑话词典破壁器">
+      <div class="block">
+        <div class="section-head">
+          <span class="section-label">🎓 词汇即能力：向 AI 索取当前项目的专家术语钥匙</span>
+          <span class="badge badge-source">@poteto 神技</span>
+        </div>
+        <div class="card-scene">“你只能要求你能想象到的东西。” 说不清想要什么感觉时，先让 AI 给你 8–12 个按「对最终产出的改变幅度」排序的专家词。</div>
+        <div style="display:flex;gap:6px;">
+          <input type="text" class="input" id="vTopicInput" placeholder="输入你在做的东西（如：侧边栏交互 / 动作游戏战斗手感 / 实时协同编辑器）…" />
+          <button type="button" class="btn btn-primary btn-sm" id="vAskAiBtn">直发索词</button>
+          <button type="button" class="btn btn-sm" id="vCopyAskBtn">复制</button>
+        </div>
+      </div>
+
+      <div class="block" style="padding:8px;">
+        <input type="text" class="search-input" id="vocabSearchInput" placeholder="搜索高杠杆术语：hitstop、乐观 UI、线性一致、防呆、信息气味…" />
+        <div class="pills" id="vocabDomainPills"></div>
+      </div>
+
+      <div id="vocabList" style="display:flex;flex-direction:column;gap:8px;"></div>
+    </section>
+
+    <footer class="footer">
+      <span id="countInfo">加载中…</span>
+      <div style="display:flex;gap:5px;">
+        <button type="button" class="btn btn-sm" id="exportBtn" title="复制并下载本地配置与自定义卡片备份">导出</button>
+        <button type="button" class="btn btn-sm" id="importOpenBtn" title="从 JSON 恢复收藏与自定义卡片">导入</button>
+        <button type="button" class="btn btn-sm" id="resetBtn" title="恢复所有隐藏或修改过的内置卡片">恢复内置</button>
+      </div>
+    </footer>
   </div>
 
-  <div class="footer">
-    <span id="countInfo">加载中…</span>
-    <div style="display:flex;gap:6px;">
-      <button type="button" class="btn btn-sm" id="exportBtn">导出备份</button>
-      <button type="button" class="btn btn-sm" id="resetBtn">恢复内置</button>
-    </div>
-  </div>
-
+  <!-- 新建 / 编辑卡片弹窗 -->
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-title" id="modalTitle">新建提示词卡片</div>
       <input type="hidden" id="mId" />
       <div>
         <span class="section-label">标题</span>
-        <input type="text" class="input" id="mTitle" placeholder="例如：封面排版视觉自检" />
+        <input type="text" class="input" id="mTitle" placeholder="例如：高并发接口防静默脏写压测" />
       </div>
-      <div>
-        <span class="section-label">分类</span>
-        <select class="select" id="mCategory">
-          <option value="自定义">自定义</option>
-          <option value="意图对齐">意图对齐</option>
-          <option value="妄想目标">妄想目标</option>
-          <option value="实证与排雷">实证与排雷</option>
-          <option value="规则审计">规则审计</option>
-          <option value="延伸野心">延伸野心</option>
-        </select>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <div>
+          <span class="section-label">分类</span>
+          <select class="select" id="mCategory">
+            <option value="自定义">自定义</option>
+            <option value="意图对齐">意图对齐</option>
+            <option value="妄想目标">妄想目标</option>
+            <option value="实证与排雷">实证与排雷</option>
+            <option value="自治与蜂群">自治与蜂群</option>
+            <option value="规则审计">规则审计</option>
+            <option value="延伸野心">延伸野心</option>
+          </select>
+        </div>
+        <div>
+          <span class="section-label">方法论来源标签</span>
+          <input type="text" class="input" id="mSource" placeholder="如：@poteto / 团队规范" />
+        </div>
       </div>
       <div>
         <span class="section-label">适用场景（一句话说明）</span>
-        <input type="text" class="input" id="mScene" placeholder="什么时候点这张卡片？" />
+        <input type="text" class="input" id="mScene" placeholder="什么时候点这张卡片最管用？" />
       </div>
       <div>
-        <span class="section-label">中英高效版（推荐）</span>
-        <textarea class="textarea" id="mMixed" placeholder="含英文原句触发词 + 中文说明"></textarea>
+        <span class="section-label">检索标签（逗号或空格分隔，支持 {{变量}} 占位符）</span>
+        <input type="text" class="input" id="mTags" placeholder="例如：100x, 禁套缓存, 压测" />
+      </div>
+      <div>
+        <span class="section-label">中英锚点版（推荐，支持 {{槽位名}} 生成卡片内填空框）</span>
+        <textarea class="textarea textarea-mono" id="mMixed" placeholder="含高权重英文锚点词 + 中文边界说明"></textarea>
       </div>
       <div>
         <span class="section-label">纯中文版（选填，留空则自动复用上方）</span>
-        <textarea class="textarea" id="mZh" placeholder="纯中文直白表达"></textarea>
+        <textarea class="textarea textarea-mono" id="mZh" placeholder="纯中文直白表达"></textarea>
       </div>
       <div class="card-actions" style="justify-content:flex-end;margin-top:4px;">
         <button type="button" class="btn btn-sm" id="mCancelBtn">取消</button>
@@ -469,64 +852,442 @@
     </div>
   </div>
 
+  <!-- 导入备份弹窗 -->
+  <div class="modal-backdrop" id="importModalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+      <div class="modal-title" id="importModalTitle">导入备份 JSON</div>
+      <div class="card-scene">支持粘贴备份 JSON 文本，或选择导出的 `.json` 备份文件（兼容旧版卡片数组与新版完整备份）。</div>
+      <input type="file" class="input" id="importFileInput" accept=".json,application/json" style="font-size:11px;padding:5px;" />
+      <textarea class="textarea textarea-mono" id="importJsonText" style="min-height:130px;" placeholder='粘贴导出的 JSON 内容…'></textarea>
+      <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-soft);cursor:pointer;">
+        <input type="checkbox" id="importReplaceChk" />
+        <span>覆盖现有自定义数据（不勾选则为安全合并）</span>
+      </label>
+      <div class="card-actions" style="justify-content:flex-end;">
+        <button type="button" class="btn btn-sm" id="importCancelBtn">取消</button>
+        <button type="button" class="btn btn-primary btn-sm" id="importConfirmBtn">确认导入</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
 <script>
+window.__BUILTIN_DEFAULTS__ = null;
 (function () {
-  const fetcher = (window.sidecar && window.sidecar.fetch) ? window.sidecar.fetch : fetch;
-  let state = { langMode: "mixed", genEngine: "gemini-4-hydrogen-low", useContext: true, favorites: [], cards: [] };
+  const isSidecarHost = Boolean(window.sidecar && window.sidecar.fetch);
+  const fetcher = isSidecarHost ? window.sidecar.fetch : fetch;
+  let state = {
+    langMode: "mixed",
+    genEngine: "gemini-4-hydrogen-low",
+    useContext: true,
+    favorites: [],
+    history: [],
+    cards: []
+  };
   let activeTab = "generate";
   let activeCat = "全部";
   let searchQuery = "";
+  let activeVocabDomain = "全部";
+  let vocabQuery = "";
   const expandedIds = new Set();
+  const cardSlotValues = {};
   let genResult = null;
   let genStyle = "delusional";
 
+  // ==================== 五维战力体检与一键补齐引擎 ====================
+  const POWER_DIMENSIONS = [
+    {
+      key: "ambition",
+      label: "量级目标",
+      weight: 25,
+      regex: /(100\s*x|10\s*x|100\s*倍|10\s*倍|数量级|order[- ]of[- ]magnitude|一半|50\s*%|80\s*%|90\s*%|8\s*[-–~到]\s*12|零配置|zero[- ]config|zero manual configuration|delete half|property[- ]based|property test|性质测试|first[- ]principles|第一性原理|built from scratch today|从零设计|从零重新|under 5 minutes|5\s*分钟|autonomous|无人值守|过夜|swarm\s+it|蜂群|top 5 corners|5\s*个阴险角落|at least 3|至少.*3\s*[处个])/i,
+      patchMixed: "Aim 10x–100x higher than incremental tweaks—rethink the underlying structure for an order-of-magnitude leap.",
+      patchZh: "拒绝 20% 的保守微调：以 10–100 倍的数量级效率/质量跃迁为目标，直接从底层结构上拿方案。"
+    },
+    {
+      key: "antiShortcut",
+      label: "禁走捷径",
+      weight: 20,
+      regex: /(禁.*套缓存|不许.*套.*缓存|no lazy caching|naive cache|禁止表面微调|禁止.*小修小补|严禁创可贴|quick fixes.*considered harmful|band-?aids?|vacuously true|空真|先红后绿|修前必红|fail(?:s)? on the pre-fix|fail when.*broken|旧逻辑上.*挂掉|禁止.*丑陋补丁|ugly hacks|stop overcooking|反过度工程|过度烹饪|剥离.*滤镜|defensive bias|untrusted contractor|不准替.*找借口|不要.*折中|without a risky big-bang rewrite|不搞推倒重来|zero tolerance for bland|零容忍四平八稳|zero guessing|严禁凭印象瞎猜|skip vanity|拒写凑覆盖率|never read documentation|永远不看文档|routine implementation details autonomously|常规细节.*自主|speculative.*abstractions|以防万一.*过度抽象|no swallowed errors|吞异常|bloated wrapper|换汤不换药|reject generic template|拒绝廉价模板)/i,
+      patchMixed: "Quick fixes considered harmful: no lazy caching band-aids, no swallowed errors, and no vacuously true tests.",
+      patchZh: "严禁走捷径：禁止简单套缓存糊弄、禁止创可贴式空判断吞异常、禁止写永远空真通过的假测试。"
+    },
+    {
+      key: "safetyRope",
+      label: "铁底线安全绳",
+      weight: 20,
+      regex: /(底线|安全绳|safety rope|hard baselines?|don't touch.*test|no deleting.*test|严禁.*删.*测试|严禁碰现有测试|所有现有测试|existing test|契约|协议格式|without breaking|不破坏|功能.*不减|不删减|rollback|回滚|可删减清单|deletion plan|deletion checklist|不污染主分支)/i,
+      patchMixed: "Hard Baselines (Safety Rope): Do NOT break existing features or public API/CLI contracts. Every existing test must stay green—no deleting or weakening tests.",
+      patchZh: "铁底线安全绳：绝不能为凑指标破坏既有功能与对外接口契约；所有现有测试必须全绿通过，严禁删改或弱化现有测试。"
+    },
+    {
+      key: "empirical",
+      label: "实证数字锁",
+      weight: 25,
+      regex: /(empirical|实证|实测|前后.*对比|before\s*\/\s*after|基准|benchmark|counterexample|反例|可复现|reproducible|prove it with numbers|数字证明|耗时占比|通过率|decision log|决策.*日志)/i,
+      patchMixed: "Be empirical. Prove it with numbers: run identical before/after benchmarks or reproducible verification and present a concrete comparison table.",
+      patchZh: "全程讲实证，用真实数字交卷：用同一套输入跑通修改前后的基准与测试，交出实测数据对比表。"
+    },
+    {
+      key: "vocabulary",
+      label: "专家锚点词",
+      weight: 10,
+      regex: /(invariant|不变量|property[- ]based|property test|性质测试|idempoten|幂等|linearizab|线性一致|deadlock|死锁|liveness|活性|optimistic ui|乐观\s*ui|perceived latency|感知延迟|progressive disclosure|渐进式披露|information scent|信息气味|graceful degradation|优雅降级|hitstop|打击停顿|coyote time|土狼时间|impact frame|global illumination|poka[- ]yoke|pit of success|防呆|ablation|消融|worktree|subagent|disjoint|无冲突|principal engineer|首席工程师|reframe|sharpen|complexity|复杂度|o\(n|p0|occam|奥卡姆|stdlib|标准库|blast radius|影响范围)/i,
+      patchMixed: "Audit implicit invariants and review the final diff against a ruthless Principal Engineer bar.",
+      patchZh: "显式核查所有隐含不变量（Implicit Invariants），并按最挑剔的首席工程师标准完成自审。"
+    }
+  ];
+
+  function evaluatePowerClient(text) {
+    const s = String(text || "").trim();
+    if (!s) return { score: 0, grade: "待输入", states: POWER_DIMENSIONS.map((d) => ({ ...d, ok: false })) };
+    let score = 0;
+    const states = POWER_DIMENSIONS.map((d) => {
+      const ok = d.regex.test(s);
+      if (ok) score += d.weight;
+      return { ...d, ok };
+    });
+    let grade = "平庸指令（易得敷衍解）";
+    if (score >= 90) grade = "满血神咒（三段式闭环）";
+    else if (score >= 70) grade = "硬核实证";
+    else if (score >= 45) grade = "初具野心（留意补齐安全绳）";
+    return { score, grade, states };
+  }
+
+  function renderPowerWidget(textareaId, badgeId, fillId, chipsId, titleId, beforeScore) {
+    const text = document.getElementById(textareaId).value;
+    const res = evaluatePowerClient(text);
+    const badge = document.getElementById(badgeId);
+    const fill = document.getElementById(fillId);
+    const chips = document.getElementById(chipsId);
+
+    if (titleId && typeof beforeScore === "number") {
+      document.getElementById(titleId).textContent = `战力跃迁：原话 ${beforeScore} 分 → 当前 ${res.score} 分 · ${res.grade}`;
+    }
+    badge.textContent = `${res.score} / 100`;
+    badge.className = "power-score-badge " + (res.score >= 85 ? "power-score-high" : (res.score >= 50 ? "power-score-mid" : "power-score-low"));
+    fill.style.width = `${res.score}%`;
+    fill.classList.toggle("full", res.score >= 90);
+
+    chips.innerHTML = res.states.map((d) => {
+      if (d.ok) {
+        return `<span class="dim-chip ok" title="已具备：${escapeHtml(d.label)}">✓ ${escapeHtml(d.label)}</span>`;
+      }
+      return `<button type="button" class="dim-chip missing" data-patch-target="${textareaId}" data-patch-key="${d.key}" title="点击一键补齐「${escapeHtml(d.label)}」">+ 补齐${escapeHtml(d.label)}</button>`;
+    }).join("");
+  }
+
+  // ==================== 积木工坊模块定义 ====================
   const VALVES = [
     {
       id: "vocab",
-      label: "词穷破冰",
-      mixed: "I lack the vocabulary to describe what I want. 先充当专业词汇翻译官，列出对应行业概念与方向，不要急着动手。",
-      zh: "我缺少专业词汇来准确描述想要的效果，请先充当翻译官列出行业准确概念与方向，先别急着动手。"
+      label: "词穷索取8-12专家词",
+      mixed: "I lack the vocabulary to describe what I want. Teach me 8–12 precision expert terms for what I'm building, ranked by how much each changes what gets built. Wait before editing.",
+      zh: "我缺少专业词汇来精准描述想要的效果：请先列出 8–12 个该领域最精准的专家术语（按对最终产出的改变幅度从高到低排序），先别急着改代码。"
     },
     {
       id: "reframe",
-      label: "Reframe 换坐标系",
-      mixed: "Reframe this request before doing any work: map vague words to proper domain concepts and show 2-3 distinct interpretations.",
-      zh: "动手前先重述需求：把含糊表述映射到专业概念上，给出 2-3 种理解方向及取舍。"
+      label: "Reframe 2-3路线取舍",
+      mixed: "Reframe my request into proper domain concepts and present 2–3 distinct architectural routes (including a dirt-simple Occam's Razor option) with clear trade-offs.",
+      zh: "动手前先专业重述需求：给出 2–3 种截然不同的实现路线（含一套奥卡姆剃刀极简方案）及各自取舍。"
     },
     {
       id: "sharpen",
-      label: "Sharpen 锐化标准",
-      mixed: "Do not execute yet. Sharpen this into a specialist-grade brief with unstated constraints, edge cases, and empirical acceptance criteria.",
-      zh: "先不执行。请把需求锐化成专家级任务书：补齐前提约束、边界情况与可实测的验收标准。"
+      label: "Sharpen 专家任务书",
+      mixed: "Do not execute yet. Sharpen this into a Principal-grade brief with unstated constraints, edge cases, and exact empirical verification criteria.",
+      zh: "先不执行。请把需求锐化成首席工程师级任务书：补齐隐含前提、高危边界与可量化的实测验收标准。"
+    },
+    {
+      id: "funcheck",
+      label: "灵魂一问：核心爽点",
+      mixed: "First answer honestly: \"What is the actual fun / core value part of this?\" Strip away decorative entropy and focus on the highest-leverage core loop.",
+      zh: "先诚实回答灵魂一问：「这个功能真正让人眼前一亮的核心爽点/核心价值到底是什么？」剥离自嗨堆料，聚焦最高杠杆的核心闭环。"
     },
     {
       id: "restate",
-      label: "复述验真",
-      mixed: "Before writing any code, restate my goal, core problem, and what we are NOT doing in your own words. Wait for confirmation.",
-      zh: "写代码前先用你自己的话复述最终目标、核心问题与明确不做什么，等我确认再动手。"
+      label: "动手前复述禁区",
+      mixed: "Before writing any code, restate my ultimate goal, hard baselines, and what we are explicitly NOT doing in your own words. Wait for confirmation.",
+      zh: "写第一行代码前先用你自己的话复述：最终目标、不可触碰底线与本次明确不做什么，等我拍板再动手。"
     }
   ];
 
   const GOALS = [
-    { id: "none", label: "不加妄想目标", mixed: "", zh: "" },
-    { id: "100x", label: "提速 100 倍", mixed: "Make this 100x faster. 禁止表面微调，直接找数量级结构优化方案。", zh: "把这个提速 100 倍。不要做表面微调，直接找能带来数量级提速的结构方案。" },
-    { id: "half", label: "删一半代码", mixed: "Delete half the codebase without breaking anything.", zh: "在不破坏任何现有功能的前提下，尝试删掉一半代码。" },
-    { id: "proptest", label: "转性质测试", mixed: "Turn every bug we've ever fixed (and this failure mode) into a property test so it cannot regress silently.", zh: "把这类故障变成自动覆盖边界条件的性质测试，从机制上杜绝静默复发。" },
-    { id: "invariants", label: "找隐含假设反例", mixed: "Find all implicit invariants, formally prove them or find concrete counterexamples.", zh: "找出所有没明说但默认成立的前提假设，要么严格证明，要么找出打穿它的具体反例。" },
-    { id: "redteam", label: "红队找 3 个暗坑", mixed: "Assume this implementation is silently wrong in at least 3 ways. Act as an adversary and find concrete breaking inputs.", zh: "先假设当前方案至少藏着 3 个不会报错但结果不对的暗坑，扮演攻击者找出具体反例。" },
-    { id: "zeroconfig", label: "零配置启动", mixed: "Make this runnable with zero configuration—delete any setting that can be safely inferred.", zh: "改造成零配置直接跑通，凡能安全自动推断的设置项全部砍掉。" }
+    { id: "none", label: "不设妄想主目标", mixed: "", zh: "" },
+    { id: "100x", label: "⚡ 提速 100 倍", mixed: "Make this 100x faster—attack algorithmic complexity, data structures, memory layout, and I/O batching.", zh: "把耗时压低 100 倍——直接从数据结构、算法复杂度、内存布局与 I/O 批处理上动刀。" },
+    { id: "half", label: "✂️ 删一半代码", mixed: "Delete half the codebase/module complexity without breaking anything. Tear down dead code and \"just-in-case\" abstractions.", zh: "在不破坏任何现有功能的前提下删掉一半代码，拆光死分支与“以防万一”的过度抽象。" },
+    { id: "proptest", label: "🛡️ Bug转性质测试", mixed: "Turn every bug we've ever fixed (and this failure mode) into a property test so this class of bug becomes mechanically impossible.", zh: "把修过的同类故障全部变成自动覆盖边界输入的性质测试，从机制上封死静默复发。" },
+    { id: "firstprin", label: "🏗️ 第一性原理渐进重构", mixed: "If you were designing this system from scratch today, what would it look like? Name our deadliest tech debt, then migrate there incrementally behind safe steps.", zh: "忘掉历史包袱按第一性原理给出今天从零设计的最优架构、直指最致命技术债，并用可回滚小步平滑演进到位。" },
+    { id: "occam", label: "🪒 奥卡姆90%最土方案", mixed: "If we deleted this entire module, what is the dirt-simplest alternative that solves 90%+ of the real problem?", zh: "如果把整个复杂模块全删了，有没有一种最土、最直接但能解决 90% 核心问题的极简替代方案？" },
+    { id: "stdlib", label: "📦 剥离依赖纯标准库", mixed: "Strip non-essential third-party libraries and rewrite the core logic using only built-in standard libraries.", zh: "剥离非必要第三方黑盒依赖库，只用原生标准库重写核心逻辑。" },
+    { id: "pokayoke", label: "🎯 零配置+防呆API", mixed: "Make this zero-config runnable AND assume callers never read docs (Poka-Yoke: misuse must fail loudly at step 1 with an actionable fix).", zh: "做到零配置开箱即跑，并假设调用方绝不看文档（防呆设计：任何误用在第一步清晰报错并直接提示怎么改）。" },
+    { id: "p03am", label: "🚨 凌晨3点P0排障标准", mixed: "Refactor error handling and structured diagnostics to the \"woken up at 3 AM by a P0 page\" standard: pinpoint root cause within 5 minutes.", zh: "按「凌晨三点被 P0 警报叫醒」标准重构错误处理与结构化日志，让接手人 5 分钟内精准锁定根因。" }
+  ];
+
+  const ANTI_SHORTCUTS = [
+    { id: "nocache", label: "禁套缓存/加机器糊弄", mixed: "No lazy caching band-aids on the first hotspot or throwing hardware at it.", zh: "不许找第一个热点简单套一层缓存糊弄，也不许靠加机器解决。" },
+    { id: "nobandaid", label: "禁创可贴补丁直击根因", mixed: "Quick fixes considered harmful: do NOT mask symptoms with try/catch, timeouts, or ugly hacks—fix the root cause.", zh: "严禁创可贴式小修小补：不准靠吞异常、加延时或堆丑陋补丁掩盖症状，必须直击根因。" },
+    { id: "novacuous", label: "先红后绿(禁空真假测试)", mixed: "Every new test MUST provably FAIL on the pre-fix/mutated code and PASS now—zero vacuously true tests.", zh: "每条新增测试必须实证「在旧逻辑/缺陷注入时必红报错、新代码必绿通过」，严禁空真假测试。" },
+    { id: "noovercook", label: "STOP OVERCOOKING 禁增熵", mixed: "STOP OVERCOOKING: freeze speculative abstractions and keep the data flow readable linearly in under 5 minutes.", zh: "STOP OVERCOOKING：严禁增加没人要的炫技抽象层，确保核心数据流 5 分钟内可从头到尾线性读懂。" }
+  ];
+
+  const ROPES = [
+    { id: "notestdel", label: "严禁删改/弱化现有测试", mixed: "Hard Baseline (Safety Rope): Every existing test, typecheck, lint, and build MUST pass. Do NOT delete or weaken tests.", zh: "铁底线安全绳：所有现有测试、类型检查与构建必须 100% 通过，严禁删除或弱化任何既有测试。" },
+    { id: "nocontract", label: "对外接口与功能零破坏", mixed: "Do NOT delete user-facing features or break public HTTP / CLI / protocol contracts or data compatibility.", zh: "不删减既有业务功能，绝不破坏对外 HTTP / CLI / 协议格式与历史数据兼容性。" },
+    { id: "dryrun", label: "删文件前先出影响清单", mixed: "Before deleting whole files, output a Deletion Plan with blast radius for confirmation.", zh: "涉及删除外部文件前，先列出可删减清单与影响范围供确认。" },
+    { id: "honestceil", label: "达不到上限诚实报物理卡点", mixed: "If a target hits a hard physical/runtime ceiling, report the exact measured bottleneck honestly instead of gaming metrics.", zh: "若指标触及真实物理或架构天花板，必须用实测数据诚实交代卡点，严禁为凑数字走歪路。" }
   ];
 
   const GUARDS = [
-    { id: "empirical", label: "Be Empirical 实证交卷", mixed: "Be empirical. Prove empirically with before/after measurements, real outputs, or reproducible tests.", zh: "全程讲实证，必须拿出修改前后的实测对比数据、真实输出或可复现验证结果。" },
-    { id: "dryrun", label: "先出清单再删除", mixed: "先不要直接删除文件：先列删减清单与影响范围，等我确认后再执行。", zh: "先不要直接删除文件：先列删减清单与影响范围，等我确认后再执行。" },
-    { id: "clean", label: "拒绝丑陋补丁", mixed: "Keep the architecture clean and linear—do not pile on ugly hacks just to pass tests.", zh: "保持结构干净线性，禁止为了凑过测试而堆砌丑陋补丁。" }
+    { id: "empirical", label: "Be Empirical 前后数字表", mixed: "Be empirical. Prove it with numbers: benchmark before & after on identical inputs and show a delta table.", zh: "全程讲实证（Be empirical）：用同一份输入跑通修改前后基准，交出实测数据对比表。" },
+    { id: "invariants", label: "挖隐含不变量+崩溃反例", mixed: "Find all implicit invariants; assume at least 3 silent bugs exist and construct concrete breaking counterexamples.", zh: "挖出所有隐含不变量，先假设至少存在 3 处静默算错暗坑并构造具体崩溃反例实测验证。" },
+    { id: "blindreview", label: "异构盲审+Principal挑刺", mixed: "Strip author defensive bias (treat as untrusted contractor code) and audit against a ruthless Principal Engineer PR bar.", zh: "剥离原作者辩护滤镜（当成不可信外部提交），用最挑剔首席工程师 PR 标准挑刺并直接改到位。" },
+    { id: "debate", label: "双方案独立设计再死磕", mixed: "Design two distinct approaches independently and make them ruthlessly attack each other's failure modes before picking the winner.", zh: "先独立设计两套截然不同的方案并让双方互相攻击死穴，再决出实证最优解。" },
+    { id: "swarm", label: "SWARM 蜂群并行拆解", mixed: "SWARM IT: decompose into disjoint parallel workstreams with clean file ownership, execute concurrently, and verify end-to-end.", zh: "SWARM IT：拆解为文件无冲突的并行子 Agent 战线饱和推进，合拢后跑通端到端验证。" },
+    { id: "overnight", label: "过夜自治+决策日志", mixed: "Overnight autonomous mode: pre-register Done Means checks, resolve routine choices without interrupting me, and keep a Decision Log.", zh: "无人值守自动驾驶：明确完成定义检查命令，常规细节自主拍板免打扰，并保留可快速审计的《决策与实证日志》。" }
   ];
 
-  const bState = { valves: new Set(), goal: "100x", guards: new Set(["empirical"]) };
+  const RECIPES = [
+    {
+      id: "poteto3",
+      label: "🔥 土豆姐黄金三段式",
+      valves: [],
+      goal: "100x",
+      anti: ["nocache", "nobandaid"],
+      ropes: ["notestdel", "nocontract", "honestceil"],
+      guards: ["empirical"]
+    },
+    {
+      id: "overnight",
+      label: "🌙 过夜自动驾驶合同",
+      valves: [],
+      goal: "none",
+      anti: ["nobandaid", "novacuous"],
+      ropes: ["notestdel", "nocontract"],
+      guards: ["overnight", "empirical"]
+    },
+    {
+      id: "blinddebate",
+      label: "⚔️ 异构盲审×双方案死磕",
+      valves: [],
+      goal: "firstprin",
+      anti: ["nobandaid"],
+      ropes: ["notestdel", "nocontract"],
+      guards: ["blindreview", "debate", "invariants", "empirical"]
+    },
+    {
+      id: "xqcswarm",
+      label: "🐝 蜂群满火力+防过度工程",
+      valves: ["funcheck"],
+      goal: "100x",
+      anti: ["noovercook", "nobandaid"],
+      ropes: ["notestdel"],
+      guards: ["swarm", "empirical"]
+    },
+    {
+      id: "vocabalign",
+      label: "🎯 词穷破壁先对齐",
+      valves: ["vocab", "reframe", "sharpen", "restate"],
+      goal: "none",
+      anti: [],
+      ropes: ["nocontract"],
+      guards: []
+    }
+  ];
 
+  const bState = {
+    valves: new Set(),
+    goal: "100x",
+    anti: new Set(["nocache", "nobandaid"]),
+    ropes: new Set(["notestdel", "nocontract"]),
+    guards: new Set(["empirical"])
+  };
+
+  // ==================== 专家黑话词典库 (24 高杠杆词条) ====================
+  const VOCAB_ARSENAL = [
+    {
+      term: "perceived latency",
+      zhName: "感知延迟（而非物理延迟）",
+      domain: "交互与感知体验",
+      source: "@poteto 12词",
+      meaning: "用户主观感觉到的等待时间——骨架屏、即时反馈与流式首字节能把 800ms 做出 <50ms 的体感。",
+      bad: "“页面点完反应有点慢，优化一下体验”",
+      good: "“Optimize for perceived latency (<50ms instant feedback) via skeleton states, streaming render, and pre-fetching.”"
+    },
+    {
+      term: "optimistic UI",
+      zhName: "乐观 UI 更新",
+      domain: "交互与感知体验",
+      source: "@poteto 12词",
+      meaning: "点击瞬间界面立刻切换到成功态，后台异步请求；仅在极少数失败时优雅回滚并提示。",
+      bad: "“点收藏按钮不要转圈等接口返回才变色”",
+      good: "“Implement optimistic UI with deterministic rollback on network failure so interactions feel zero-latency.”"
+    },
+    {
+      term: "progressive disclosure",
+      zhName: "渐进式披露",
+      domain: "交互与感知体验",
+      source: "@poteto 12词",
+      meaning: "首屏只露高频核心动作，把高阶复杂开关按需折叠展开，消灭认知过载。",
+      bad: "“界面上按钮和选项太多了看着头晕，精简一下”",
+      good: "“Apply strict progressive disclosure: keep the primary path frictionless and tuck secondary controls behind contextual expansion.”"
+    },
+    {
+      term: "information scent",
+      zhName: "信息气味",
+      domain: "交互与感知体验",
+      source: "@poteto 12词",
+      meaning: "用户扫一眼文案/入口在 0.5 秒内预判“点这里有没有我要的东西”的直觉线索强度。",
+      bad: "“按钮名字和导航不够清楚，用户找不到功能”",
+      good: "“Strengthen information scent across labels, empty states, and CTAs so first-time users predict outcomes without guessing.”"
+    },
+    {
+      term: "graceful degradation",
+      zhName: "优雅降级",
+      domain: "交互与感知体验",
+      source: "@poteto 12词",
+      meaning: "外部模型超时、断网或缺依赖时，系统不白屏崩溃，而是自动切到本地保底能力继续可用。",
+      bad: "“接口挂了的时候别直接报错卡死”",
+      good: "“Ensure graceful degradation: when upstream calls fail or time out, fall back seamlessly to local deterministic behavior.”"
+    },
+    {
+      term: "hitstop",
+      zhName: "打击停顿（帧冻结）",
+      domain: "动效与游戏手感",
+      source: "@poteto 12词",
+      meaning: "攻击命中瞬间画面/角色短暂冻结 2–5 帧，让轻飘飘的碰撞瞬间拥有沉重肉感。",
+      bad: "“游戏攻击打中怪物的打击感太飘了，不够爽”",
+      good: "“Add 3–4 frames of hitstop on heavy impact paired with directional camera shake and velocity recovery.”"
+    },
+    {
+      term: "coyote time & input buffering",
+      zhName: "土狼时间与输入预缓存",
+      domain: "动效与游戏手感",
+      source: "@poteto 12词",
+      meaning: "角色走出平台边缘后 ~100ms 内仍允许起跳（土狼时间），落地前提前按键自动触发跳跃。",
+      bad: "“跳跃手感很僵硬，经常按了没反应掉下去”",
+      good: "“Add 100ms coyote time after leaving ledges and a 120ms jump input buffer before landing.”"
+    },
+    {
+      term: "impact frame",
+      zhName: "冲击帧（高反差闪帧）",
+      domain: "动效与游戏手感",
+      source: "@poteto 12词",
+      meaning: "大招爆发瞬间的 1–2 帧黑白高反差剪影或放射线帧，制造极致视觉张力。",
+      bad: "“技能爆发那一下不够炫酷炸裂”",
+      good: "“Insert a 2-frame high-contrast monochromatic impact frame at peak burst frame.”"
+    },
+    {
+      term: "global illumination",
+      zhName: "全局光照（间接反弹光）",
+      domain: "动效与游戏手感",
+      source: "Promptvengers",
+      meaning: "土豆姐教 xQc 的经典词：模拟光线在物体表面多次反弹漫射，消除死黑阴影的塑料感。",
+      bad: "“场景里的光看起来很假很塑料，弄真实一点”",
+      good: "“Enable bounced global illumination and ambient occlusion to eliminate flat plastic shadows.”"
+    },
+    {
+      term: "linearizability",
+      zhName: "线性一致性",
+      domain: "并发与分布式正确性",
+      source: "@poteto 12词",
+      meaning: "一旦写操作完成，后续所有并发读操作必须立刻读到最新值，绝不出现时光倒流脏读。",
+      bad: "“有时候刚保存完刷新一下又看到旧数据”",
+      good: "“Guarantee linearizability across read-after-write paths and prove no stale-read race window exists.”"
+    },
+    {
+      term: "liveness & deadlock freedom",
+      zhName: "活性与无死锁",
+      domain: "并发与分布式正确性",
+      source: "@poteto 12词",
+      meaning: "安全性保证“不做错事”，活性（liveness）保证“好事最终一定发生，绝不永久卡死或死锁”。",
+      bad: "“高并发下有时候任务会一直卡在加载中不动”",
+      good: "“Prove deadlock freedom and liveness: every queued task must deterministically complete, time out, or abort cleanly.”"
+    },
+    {
+      term: "vacuously true",
+      zhName: "空真（前提为空导致假通过）",
+      domain: "并发与分布式正确性",
+      source: "@poteto 12词",
+      meaning: "比如 `for (item of emptyList) assert(...)` 列表为空导致循环 0 次测试全绿——最阴险的假测试！",
+      bad: "“检查一下新写的测试是不是真的测到了东西”",
+      good: "“Audit every test for vacuously true assertions—verify each test actually executes assertions and fails when the target code is broken.”"
+    },
+    {
+      term: "idempotency & atomic write",
+      zhName: "幂等性与原子写盘",
+      domain: "并发与分布式正确性",
+      source: "@rchen1386",
+      meaning: "同一请求重试 N 次结果完全一致；写文件先写临时文件再 `rename` 原子替换，断电也不损坏 JSON。",
+      bad: "“防止网络重试扣两次款，或者保存文件写一半坏掉”",
+      good: "“Enforce strict request idempotency and temp-file + atomic rename persistence so partial crashes never corrupt state.”"
+    },
+    {
+      term: "backpressure",
+      zhName: "背压控制",
+      domain: "并发与分布式正确性",
+      source: "@rchen1386",
+      meaning: "下游消费慢于上游生产时，主动限流/暂停拉取，防止内存队列无限膨胀直接 OOM。",
+      bad: "“数据量一大内存就爆掉崩溃”",
+      good: "“Apply bounded queues with explicit backpressure so fast producers never OOM slow consumers.”"
+    },
+    {
+      term: "implicit invariants",
+      zhName: "隐含不变量",
+      domain: "架构与工程防呆",
+      source: "@poteto 四大原咒",
+      meaning: "代码里没写明类型检查、但所有人默认永远成立的假设（如列表必有序、ID 必不含斜杠）。",
+      bad: "“帮我仔细找找代码里有没有隐藏的逻辑漏洞”",
+      good: "“Surface all implicit invariants, then formally prove each one or construct a concrete counterexample that breaks it.”"
+    },
+    {
+      term: "property-based testing",
+      zhName: "性质测试（属性测试）",
+      domain: "架构与工程防呆",
+      source: "@poteto 四大原咒",
+      meaning: "不再只测 2 个固定例子，而是随机生成成百上千种合法/极端输入验证业务定律永远成立。",
+      bad: "“多写几个边界情况的单元测试”",
+      good: "“Turn this bug class into a property-based test verifying the invariant across randomized adversarial inputs.”"
+    },
+    {
+      term: "Poka-Yoke (pit of success)",
+      zhName: "防呆设计（跌入成功之坑）",
+      domain: "架构与工程防呆",
+      source: "@rchen1386 #10",
+      meaning: "假设调用方绝不看文档：靠类型和签名让错误状态根本写不出来，或第一步就报出带修复示例的错。",
+      bad: "“把接口设计得更好用一点，报错写清楚点”",
+      good: "“Redesign for Poka-Yoke (pit of success): make invalid states unrepresentable and fail at step 1 with actionable fix hints.”"
+    },
+    {
+      term: "strangler fig migration",
+      zhName: "绞杀者渐进迁移模式",
+      domain: "架构与工程防呆",
+      source: "@poteto 重构清单",
+      meaning: "不搞停摆数周的推倒重写，而是用新实现按路由/开关一块块接管旧系统，全程随时可上线可回滚。",
+      bad: "“老代码太烂了想重构，但又怕一次性全改坏”",
+      good: "“Migrate via the strangler fig pattern: shippable incremental slices behind flags with per-step exit criteria and rollback.”"
+    },
+    {
+      term: "blinded ablation eval",
+      zhName: "盲测消融实验",
+      domain: "Agent 调度与熵控",
+      source: "@poteto 规则审计",
+      meaning: "遮住分支标签，实测删掉某段提示词/规则前后得分变化——没带来显著正收益的规则直接砍掉。",
+      bad: "“看看我的 AGENTS.md 规则写得好不好、有没有多余的”",
+      good: "“Run a blinded ablation eval comparing full vs. pruned instructions on real tasks; delete prose that doesn't earn its context window.”"
+    },
+    {
+      term: "disjoint swarm & anti-overcooking",
+      zhName: "无冲突蜂群分片 & 反过度烹饪",
+      domain: "Agent 调度与熵控",
+      source: "xQc × Thariq",
+      meaning: "按互不重叠的文件归属派并行子 Agent 饱和攻击，同时严禁 AI 自嗨堆砌过度抽象制造工程熵。",
+      bad: "“做快一点，但别把代码搞得太复杂”",
+      good: "“SWARM IT across disjoint file ownerships for parallel speed, and STOP OVERCOOKING speculative abstractions.”"
+    }
+  ];
+
+  // ==================== 工具函数 ====================
   function escapeHtml(s) {
     return String(s || "")
       .replace(/&/g, "&amp;")
@@ -541,27 +1302,181 @@
     el.textContent = msg;
     el.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  const OFFLINE_STORE_KEY = "delusional_prompt_panel_v2_store";
+
+  function readOfflineStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(OFFLINE_STORE_KEY) || "null");
+      if (raw && typeof raw === "object") return raw;
+    } catch {}
+    return { langMode: "mixed", genEngine: "local", useContext: false, favorites: [], customCards: [], overrides: {}, deletedBuiltins: [], history: [] };
+  }
+
+  function writeOfflineStore(st) {
+    try { localStorage.setItem(OFFLINE_STORE_KEY, JSON.stringify(st)); } catch {}
+  }
+
+  function buildOfflineState() {
+    const st = readOfflineStore();
+    const defaults = Array.isArray(window.__BUILTIN_DEFAULTS__) ? window.__BUILTIN_DEFAULTS__ : [];
+    const favSet = new Set(st.favorites || []);
+    const delSet = new Set(st.deletedBuiltins || []);
+    const cards = [];
+    defaults.forEach((d) => {
+      if (!d || !d.id || delSet.has(d.id)) return;
+      const ov = (st.overrides || {})[d.id];
+      const merged = ov ? { ...d, ...ov, id: d.id, builtin: true, isEdited: true } : { ...d, builtin: true, isEdited: false };
+      merged.isFavorite = favSet.has(merged.id);
+      merged.isCustom = false;
+      cards.push(merged);
+    });
+    (st.customCards || []).forEach((c) => {
+      if (!c || !c.id) return;
+      cards.push({ ...c, builtin: false, isCustom: true, isEdited: false, isFavorite: favSet.has(c.id) });
+    });
+    return { ok: true, langMode: st.langMode || "mixed", genEngine: st.genEngine || "local", useContext: Boolean(st.useContext), favorites: st.favorites || [], history: st.history || [], cards };
+  }
+
+  function generateOfflineClient(rawPrompt) {
+    const clean = String(rawPrompt || "").trim();
+    const isPerf = /慢|卡顿?|提速|性能|耗时|延迟|优化.*(?:代码|查询|接口|函数|脚本)|faster|slow|perf|speed|latency/i.test(clean);
+    const isSwarm = /并行|蜂群|子\s*agent|swarm|subagent/i.test(clean);
+    const isNight = /过夜|睡觉|无人值守|overnight|going to bed|autonom/i.test(clean);
+    const isFeel = /高级|打击感|手感|丝滑|说不清|动效|配色|界面|vibe|feel|ui|ux/i.test(clean);
+    const scene = isNight ? "过夜自动驾驶合同" : (isSwarm ? "蜂群并行饱和拆解" : (isPerf ? "性能极限提速" : (isFeel ? "审美手感破词穷" : "三段式全面跃迁")));
+    const rec = (isNight || isSwarm) ? "autonomous" : (isFeel ? "align" : "delusional");
+    const terms = isPerf
+      ? ["perceived latency (感知延迟)", "algorithmic complexity (算法复杂度)", "I/O batching (批处理)", "optimistic UI (乐观更新)"]
+      : ["implicit invariants (隐含不变量)", "property-based testing (性质测试)", "Poka-Yoke (防呆设计)", "progressive disclosure (渐进式披露)"];
+    const delusionalMixed = `【核心诉求】${clean}\n\n【妄想级双目标（@poteto 三段式）】\nMake this 100x faster/stronger AND cut accidental complexity by 50%.\nAnti-Shortcut Rule: No lazy caching band-aids on the first hotspot and quick fixes considered harmful—attack root algorithmic complexity, data structures, and architecture.\n\n【铁底线安全绳（Safety Rope）】\n- Do NOT delete features or break public API/CLI contracts;\n- Every existing test must stay 100% green (Don't touch the tests).\n\n【实证交卷标准（Be Empirical）】\nBenchmark before & after on identical inputs, present a delta table, and honestly report any physical bottleneck.`;
+    const delusionalZh = `【核心诉求】${clean}\n\n【妄想级双目标（三段式公式）】\n实现 10–100 倍的效果/性能跃迁，同时砍掉 50% 冗余复杂度。\n反捷径铁律：不许简单套缓存糊弄，严禁创可贴式小修小补，直击数据结构与架构根因。\n\n【铁底线安全绳】\n- 不删减既有功能，不破坏对外接口契约；\n- 所有现有测试必须 100% 全绿通过，严禁删弱测试。\n\n【实证交卷标准】\n用同一份输入跑通前后基准测试并交出实测数据对比表，触及物理上限须诚实报卡点。`;
+    const alignMixed = `【原始诉求】${clean}\n\nDo NOT edit files yet:\n1. Vocabulary Unlock: I lack the full expert vocabulary—give me 8–12 precision domain terms ranked by how dramatically each changes what gets built.\n2. Reframe into 2–3 distinct routes (including an Occam's Razor simplest option) with trade-offs.\n3. Sharpen baselines & empirical acceptance criteria, then restate in your own words and wait.`;
+    const alignZh = `【原始诉求】${clean}\n\n先不要改代码：\n1. 专家黑话解锁：列出 8–12 个最关键的领域专家术语（按对最终产出的改变幅度排序）；\n2. 给出 2–3 种实现路线（含奥卡姆剃刀极简方案）及取舍；\n3. 补齐安全底线与实测验收标准，用你自己的话复述确认后再动手。`;
+    const redteamMixed = `【审查对象】${clean}\n\nStrip author defensive bias (untrusted contractor bar) + Principal Engineer review:\n1. Surface all implicit invariants;\n2. Assume at least 3 silent bugs exist and construct breaking counterexamples empirically;\n3. Fix root causes and add property-based tests verified to FAIL before the fix and PASS now (zero vacuously true tests).`;
+    const redteamZh = `【审查对象】${clean}\n\n剥离作者辩护滤镜，按最挑剔首席工程师 + 红队攻击者视角：\n1. 挖出全部隐含不变量；\n2. 假设至少存在 3 处静默算错暗坑并构造崩溃反例跑出实证；\n3. 直击根因修复，补上修前必红、修后必绿的性质测试（杜绝空真测试）。`;
+    const autoMixed = `【自治冲刺合同】${clean}\n\n1. SWARM IT across disjoint parallel subagent slices & STOP OVERCOOKING speculative abstractions;\n2. Safety Rope: keep contracts & existing tests 100% green; define executable Done Means checks and loop autonomously until green;\n3. Keep a concise Decision & Empirical Log, or write a clean Stop-Loss Handover if genuinely blocked externally.`;
+    const autoZh = `【自治冲刺合同】${clean}\n\n1. SWARM 蜂群无冲突并行推进 + 反过度工程（禁止自嗨堆砌抽象层）；\n2. 严守安全绳与现有测试全绿，立下可执行完成定义（Done Means）并自主闭环验证至 100% 达标；\n3. 输出《决策与实证日志》，常规细节免打扰，遇外部硬阻碍则输出清晰止损交接单。`;
+    const bScore = evaluatePowerClient(clean).score;
+    const aScore = evaluatePowerClient(delusionalMixed).score;
+    return {
+      ok: true,
+      engineUsed: "local",
+      isFallback: false,
+      durationMs: 0,
+      detectedScene: scene,
+      detectedCategory: "妄想目标",
+      recommendedStyle: rec,
+      reason: "已启用离线三段式引擎（双量化目标 + 反捷径 + 铁底线安全绳 + 实证锁）",
+      suggestedTerms: terms,
+      powerReport: { beforeScore: bScore, afterScore: aScore },
+      variants: {
+        delusional: { label: "🔥 激进三段式", mixed: delusionalMixed, zh: delusionalZh },
+        align: { label: "🎯 破词穷对齐", mixed: alignMixed, zh: alignZh },
+        redteam: { label: "🛡️ 红队反例排雷", mixed: redteamMixed, zh: redteamZh },
+        autonomous: { label: "🐝 自治/蜂群冲刺", mixed: autoMixed, zh: autoZh }
+      },
+      aiDeepRewrite: { mixed: alignMixed, zh: alignZh }
+    };
+  }
+
+  function offlineApi(url, body) {
+    const st = readOfflineStore();
+    const b = body || {};
+    if (url === "/api/state") return buildOfflineState();
+    if (url === "/api/export-backup") return { ok: true, exportedAt: new Date().toISOString(), backup: st };
+    if (url === "/api/prefs") {
+      if (b.langMode) st.langMode = b.langMode;
+      if (b.genEngine) st.genEngine = b.genEngine;
+      if (typeof b.useContext === "boolean") st.useContext = b.useContext;
+      writeOfflineStore(st);
+      return buildOfflineState();
+    }
+    if (url === "/api/toggle-favorite" && b.id) {
+      const idx = st.favorites.indexOf(b.id);
+      if (idx >= 0) st.favorites.splice(idx, 1);
+      else st.favorites.push(b.id);
+      writeOfflineStore(st);
+      return buildOfflineState();
+    }
+    if (url === "/api/save-card") {
+      if (!b.title || (!b.promptMixed && !b.promptZh)) return { ok: false, error: "标题和内容不能为空" };
+      const tags = typeof b.tags === "string" ? b.tags.split(/[,，、\s]+/).filter(Boolean) : (Array.isArray(b.tags) ? b.tags : undefined);
+      const defaults = Array.isArray(window.__BUILTIN_DEFAULTS__) ? window.__BUILTIN_DEFAULTS__ : [];
+      const orig = defaults.find((d) => d.id === b.id);
+      if (b.id && orig) {
+        st.overrides[b.id] = { title: b.title, category: b.category || orig.category, source: b.source || orig.source, scene: b.scene || "", tags: tags || orig.tags, promptMixed: b.promptMixed || b.promptZh, promptZh: b.promptZh || b.promptMixed };
+      } else {
+        const cid = b.id || ("custom-" + Date.now());
+        const card = { id: cid, title: b.title, category: b.category || "自定义", source: b.source || "自定义", scene: b.scene || "", tags: tags || [], promptMixed: b.promptMixed || b.promptZh, promptZh: b.promptZh || b.promptMixed };
+        const i = st.customCards.findIndex((c) => c.id === cid);
+        if (i >= 0) st.customCards[i] = card;
+        else st.customCards.unshift(card);
+      }
+      writeOfflineStore(st);
+      return buildOfflineState();
+    }
+    if (url === "/api/delete-card" && b.id) {
+      if (b.action === "reset") delete st.overrides[b.id];
+      else {
+        if (!st.deletedBuiltins.includes(b.id)) st.deletedBuiltins.push(b.id);
+        st.customCards = st.customCards.filter((c) => c.id !== b.id);
+      }
+      writeOfflineStore(st);
+      return buildOfflineState();
+    }
+    if (url === "/api/reset-builtins") {
+      st.overrides = {};
+      st.deletedBuiltins = [];
+      writeOfflineStore(st);
+      return buildOfflineState();
+    }
+    if (url === "/api/clear-history") {
+      st.history = [];
+      writeOfflineStore(st);
+      return buildOfflineState();
+    }
+    if (url === "/api/generate") {
+      const res = generateOfflineClient(b.rawPrompt);
+      st.history = [{ id: "h-" + Date.now(), rawPrompt: b.rawPrompt, ...res }, ...(st.history || []).filter((x) => x.rawPrompt !== b.rawPrompt)].slice(0, 15);
+      writeOfflineStore(st);
+      return res;
+    }
+    return buildOfflineState();
   }
 
   async function api(url, method, body) {
-    const opts = { method: method || "GET", headers: {} };
+    if (window.location.protocol === "file:") {
+      return offlineApi(url, body);
+    }
+    const desiredMethod = method || "GET";
     let targetUrl = url;
+    const opts = { method: desiredMethod, headers: {} };
+
     if (body !== undefined) {
       const serialized = JSON.stringify(body);
       opts.headers["Content-Type"] = "application/json";
       opts.body = serialized;
-      const encoded = encodeURIComponent(serialized);
-      if (encoded.length <= 16000) {
-        const sep = url.includes("?") ? "&" : "?";
-        targetUrl = url + sep + "payload=" + encoded;
+      if (isSidecarHost) {
+        const encoded = encodeURIComponent(serialized);
+        if (encoded.length <= 16000) {
+          const sep = url.includes("?") ? "&" : "?";
+          targetUrl = url + sep + "payload=" + encoded;
+        }
       }
     }
-    const res = await fetcher(targetUrl, opts);
-    if (!res.ok) {
-      return { ok: false, error: "请求失败 (" + res.status + ")" };
+
+    try {
+      const res = await fetcher(targetUrl, opts);
+      if (!res.ok) {
+        return offlineApi(url, body);
+      }
+      return await res.json();
+    } catch {
+      return offlineApi(url, body);
     }
-    return await res.json();
   }
 
   async function copyText(text) {
@@ -593,16 +1508,16 @@
         btn.textContent = "发送中…";
         await window.sidecar.agent.sendMessage(text);
         btn.textContent = "已直发 ✓";
-        showToast("已发送到当前对话");
+        showToast("已直发到当前 Antigravity 对话");
       } else {
         const ok = await copyText(text);
-        btn.textContent = ok ? "已复制" : "失败";
-        showToast(ok ? "已复制（请在对话粘贴）" : "复制失败");
+        btn.textContent = ok ? "已复制 ✓" : "失败";
+        showToast(ok ? "已复制（独立预览模式，请粘贴到对话）" : "复制失败");
       }
     } catch {
       const ok = await copyText(text);
-      btn.textContent = ok ? "已复制" : "失败";
-      showToast(ok ? "已复制（请在对话粘贴）" : "发送失败");
+      btn.textContent = ok ? "已复制 ✓" : "失败";
+      showToast(ok ? "已复制（请粘贴到对话）" : "发送失败");
     } finally {
       setTimeout(() => {
         btn.textContent = orig;
@@ -611,10 +1526,42 @@
     }
   }
 
-  function cardText(card) {
+  function switchTab(tabId) {
+    activeTab = tabId;
+    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+    document.getElementById("generateView").style.display = tabId === "generate" ? "flex" : "none";
+    document.getElementById("cardsView").style.display = tabId === "cards" ? "flex" : "none";
+    document.getElementById("builderView").style.display = tabId === "builder" ? "flex" : "none";
+    document.getElementById("vocabView").style.display = tabId === "vocab" ? "flex" : "none";
+  }
+
+  function rawCardText(card) {
     return state.langMode === "zh" ? (card.promptZh || card.promptMixed) : (card.promptMixed || card.promptZh);
   }
 
+  function extractSlots(text) {
+    const matches = [];
+    const re = /\{\{([^}]+)\}\}/g;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const name = m[1].trim();
+      if (name && !matches.includes(name)) matches.push(name);
+    }
+    return matches;
+  }
+
+  function resolvedCardText(card) {
+    let txt = rawCardText(card);
+    const vals = cardSlotValues[card.id] || {};
+    for (const [slotName, val] of Object.entries(vals)) {
+      if (val && val.trim()) {
+        txt = txt.split(`{{${slotName}}}`).join(val.trim());
+      }
+    }
+    return txt;
+  }
+
+  // ==================== 渲染逻辑 ====================
   function renderLangSeg() {
     document.querySelectorAll("#langSeg button").forEach((b) => {
       b.classList.toggle("active", b.dataset.lang === state.langMode);
@@ -622,9 +1569,15 @@
   }
 
   function renderCategories() {
-    const cats = ["全部", "★ 收藏", "意图对齐", "妄想目标", "实证与排雷", "规则审计", "延伸野心", "自定义"];
+    const cats = ["全部", "★ 收藏", "意图对齐", "妄想目标", "实证与排雷", "自治与蜂群", "规则审计", "延伸野心", "自定义"];
     const el = document.getElementById("catPills");
-    el.innerHTML = cats.map((c) => `<button type="button" class="pill ${activeCat === c ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
+    el.innerHTML = cats.map((c) => {
+      const count = c === "全部"
+        ? state.cards.length
+        : (c === "★ 收藏" ? state.cards.filter((x) => x.isFavorite).length : state.cards.filter((x) => x.category === c).length);
+      const label = count > 0 && c !== "全部" ? `${c} ${count}` : c;
+      return `<button type="button" class="pill ${activeCat === c ? "active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(label)}</button>`;
+    }).join("");
   }
 
   function renderCards() {
@@ -633,54 +1586,98 @@
       if (activeCat === "★ 收藏" && !c.isFavorite) return false;
       if (activeCat !== "全部" && activeCat !== "★ 收藏" && c.category !== activeCat) return false;
       if (!q) return true;
-      const hay = [c.title, c.scene, c.category, c.promptMixed, c.promptZh, ...(c.tags || [])].join(" ").toLowerCase();
+      const hay = [c.title, c.scene, c.category, c.source || "", c.promptMixed, c.promptZh, ...(c.tags || [])].join(" ").toLowerCase();
       return hay.includes(q);
     });
 
     const el = document.getElementById("cardList");
     if (!list.length) {
-      el.innerHTML = '<div class="empty">没有匹配的卡片，试试切换分类或点右上角「+ 新建」。</div>';
+      el.innerHTML = '<div class="empty">没有匹配的咒语卡片，试试清空搜索词或点击右上角「+ 新建」。</div>';
     } else {
       el.innerHTML = list.map((c) => {
-        const txt = cardText(c);
+        const baseTxt = rawCardText(c);
+        const slots = extractSlots(baseTxt);
+        const finalTxt = resolvedCardText(c);
         const isExp = expandedIds.has(c.id);
-        const isLong = txt.length > 180 || txt.split("\n").length > 4;
+        const isLong = finalTxt.length > 185 || finalTxt.split("\n").length > 4;
+        const slotVals = cardSlotValues[c.id] || {};
+        const slotsHtml = slots.length
+          ? `<div class="slot-box">${slots.map((s) => `
+              <div class="slot-row">
+                <span class="slot-label">填空</span>
+                <input type="text" class="slot-input" data-slot-card="${escapeHtml(c.id)}" data-slot-name="${escapeHtml(s)}" value="${escapeHtml(slotVals[s] || "")}" placeholder="${escapeHtml(s)}" />
+              </div>
+            `).join("")}</div>`
+          : "";
+
         return `
-          <div class="card" data-id="${escapeHtml(c.id)}">
+          <article class="card" data-id="${escapeHtml(c.id)}">
             <div class="card-top">
               <div>
                 <div class="card-title">${escapeHtml(c.title)}</div>
-                <div style="margin-top:3px;">
+                <div class="badges-row">
                   <span class="badge">${escapeHtml(c.category)}</span>
-                  ${c.isCustom ? '<span class="badge">自定义</span>' : (c.isEdited ? '<span class="badge">已改</span>' : '')}
+                  ${c.source ? `<span class="badge badge-source">${escapeHtml(c.source)}</span>` : ""}
+                  ${c.isCustom ? '<span class="badge badge-warn">自定义</span>' : (c.isEdited ? '<span class="badge badge-warn">已定制</span>' : "")}
                 </div>
               </div>
               <button type="button" class="fav-btn ${c.isFavorite ? "on" : ""}" data-act="fav" title="收藏">${c.isFavorite ? "★" : "☆"}</button>
             </div>
             ${c.scene ? `<div class="card-scene">${escapeHtml(c.scene)}</div>` : ""}
-            <div class="prompt-box ${isExp ? "expanded" : ""}">${escapeHtml(txt)}</div>
+            ${slotsHtml}
+            <div class="prompt-box ${isExp ? "expanded" : ""}" data-preview-id="${escapeHtml(c.id)}">${escapeHtml(finalTxt)}</div>
             <div class="card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-act="send">直发对话</button>
               <button type="button" class="btn btn-sm" data-act="copy">复制</button>
-              <button type="button" class="btn btn-sm" data-act="to-builder">送入拼装</button>
+              <button type="button" class="btn btn-sm" data-act="to-builder">送入工坊</button>
               ${isLong ? `<button type="button" class="btn btn-sm" data-act="expand">${isExp ? "收起" : "展开"}</button>` : ""}
               <span class="spacer"></span>
+              ${c.isEdited && c.builtin ? '<button type="button" class="btn btn-sm" data-act="reset-one" title="恢复此卡出厂内容">还原</button>' : ""}
               <button type="button" class="btn btn-sm" data-act="edit">编辑</button>
               <button type="button" class="btn btn-sm" data-act="del">${c.builtin ? "隐藏" : "删除"}</button>
             </div>
-          </div>
+          </article>
         `;
       }).join("");
     }
-    document.getElementById("countInfo").textContent = `共 ${state.cards.length} 张 · 收藏 ${state.favorites.length}`;
+    document.getElementById("countInfo").textContent = `${state.cards.length} 张咒语 · 收藏 ${state.favorites.length} · 词典 ${VOCAB_ARSENAL.length} 词`;
+  }
+
+  function renderHistory() {
+    const box = document.getElementById("gHistoryBox");
+    const list = state.history || [];
+    if (!list.length) {
+      box.style.display = "none";
+      return;
+    }
+    box.style.display = "flex";
+    document.getElementById("gHistoryList").innerHTML = list.slice(0, 8).map((h, idx) => {
+      const scoreTag = h.powerReport ? `${h.powerReport.afterScore}分` : "";
+      return `
+        <button type="button" class="history-item" data-hist-idx="${idx}">
+          <span class="badge badge-source">${escapeHtml(h.detectedScene || "许愿")}</span>
+          <span class="history-item-title">${escapeHtml(h.rawPrompt)}</span>
+          ${scoreTag ? `<span class="badge">${escapeHtml(scoreTag)}</span>` : ""}
+        </button>
+      `;
+    }).join("");
   }
 
   function renderBuilderPills() {
+    document.getElementById("bRecipes").innerHTML = RECIPES.map((r) =>
+      `<button type="button" class="pill pill-recipe" data-recipe="${r.id}">${escapeHtml(r.label)}</button>`
+    ).join("");
     document.getElementById("bValves").innerHTML = VALVES.map((v) =>
       `<button type="button" class="pill ${bState.valves.has(v.id) ? "active" : ""}" data-valve="${v.id}">${escapeHtml(v.label)}</button>`
     ).join("");
     document.getElementById("bGoals").innerHTML = GOALS.map((g) =>
       `<button type="button" class="pill ${bState.goal === g.id ? "active" : ""}" data-goal="${g.id}">${escapeHtml(g.label)}</button>`
+    ).join("");
+    document.getElementById("bAntiShortcuts").innerHTML = ANTI_SHORTCUTS.map((a) =>
+      `<button type="button" class="pill ${bState.anti.has(a.id) ? "active" : ""}" data-anti="${a.id}">${escapeHtml(a.label)}</button>`
+    ).join("");
+    document.getElementById("bRopes").innerHTML = ROPES.map((r) =>
+      `<button type="button" class="pill ${bState.ropes.has(r.id) ? "active" : ""}" data-rope="${r.id}">${escapeHtml(r.label)}</button>`
     ).join("");
     document.getElementById("bGuards").innerHTML = GUARDS.map((g) =>
       `<button type="button" class="pill ${bState.guards.has(g.id) ? "active" : ""}" data-guard="${g.id}">${escapeHtml(g.label)}</button>`
@@ -691,31 +1688,84 @@
     const modeKey = state.langMode === "zh" ? "zh" : "mixed";
     const parts = [];
     const target = document.getElementById("bTarget").value.trim();
-    if (target) parts.push(`【目标】${target}`);
-    VALVES.forEach((v) => {
-      if (bState.valves.has(v.id)) parts.push(v[modeKey]);
-    });
+    if (target) parts.push(`【核心任务】${target}`);
+
+    const valveLines = [];
+    VALVES.forEach((v) => { if (bState.valves.has(v.id)) valveLines.push(`- ${v[modeKey]}`); });
+    if (valveLines.length) parts.push(`【意图对齐阀门】\n${valveLines.join("\n")}`);
+
     const goal = GOALS.find((g) => g.id === bState.goal);
-    if (goal && goal[modeKey]) parts.push(goal[modeKey]);
-    GUARDS.forEach((g) => {
-      if (bState.guards.has(g.id)) parts.push(g[modeKey]);
-    });
+    const antiLines = [];
+    ANTI_SHORTCUTS.forEach((a) => { if (bState.anti.has(a.id)) antiLines.push(`- ${a[modeKey]}`); });
+    if ((goal && goal[modeKey]) || antiLines.length) {
+      const block = [];
+      if (goal && goal[modeKey]) block.push(goal[modeKey]);
+      if (antiLines.length) block.push(antiLines.join("\n"));
+      parts.push(`【妄想级目标与反捷径铁律】\n${block.join("\n")}`);
+    }
+
+    const ropeLines = [];
+    ROPES.forEach((r) => { if (bState.ropes.has(r.id)) ropeLines.push(`- ${r[modeKey]}`); });
+    if (ropeLines.length) parts.push(`【铁底线安全绳（Safety Rope）】\n${ropeLines.join("\n")}`);
+
+    const guardLines = [];
+    GUARDS.forEach((g) => { if (bState.guards.has(g.id)) guardLines.push(`- ${g[modeKey]}`); });
+    if (guardLines.length) parts.push(`【实证交卷与调度模式】\n${guardLines.join("\n")}`);
+
     document.getElementById("bPreview").value = parts.join("\n\n");
+    renderPowerWidget("bPreview", "bPowerBadge", "bPowerFill", "bPowerChips", null, null);
   }
 
-  function openModal(card) {
-    document.getElementById("modalTitle").textContent = card && card.id ? "编辑提示词卡片" : "新建提示词卡片";
-    document.getElementById("mId").value = (card && card.id) || "";
-    document.getElementById("mTitle").value = (card && card.title) || "";
-    document.getElementById("mCategory").value = (card && card.category) || "自定义";
-    document.getElementById("mScene").value = (card && card.scene) || "";
-    document.getElementById("mMixed").value = (card && card.promptMixed) || "";
-    document.getElementById("mZh").value = (card && card.promptZh) || "";
-    document.getElementById("modalBackdrop").classList.add("open");
+  function renderVocabSection() {
+    const domains = ["全部", "交互与感知体验", "动效与游戏手感", "并发与分布式正确性", "架构与工程防呆", "Agent 调度与熵控"];
+    document.getElementById("vocabDomainPills").innerHTML = domains.map((d) =>
+      `<button type="button" class="pill ${activeVocabDomain === d ? "active" : ""}" data-vdomain="${escapeHtml(d)}">${escapeHtml(d)}</button>`
+    ).join("");
+
+    const q = vocabQuery.trim().toLowerCase();
+    const list = VOCAB_ARSENAL.filter((v) => {
+      if (activeVocabDomain !== "全部" && v.domain !== activeVocabDomain) return false;
+      if (!q) return true;
+      return [v.term, v.zhName, v.domain, v.meaning, v.bad, v.good, v.source].join(" ").toLowerCase().includes(q);
+    });
+
+    const el = document.getElementById("vocabList");
+    if (!list.length) {
+      el.innerHTML = '<div class="empty">未找到对应术语，试试用上方的「直发索词」让 AI 为你的场景现场提炼 8-12 个专家词！</div>';
+      return;
+    }
+    el.innerHTML = list.map((v, idx) => `
+      <article class="card" data-vidx="${idx}">
+        <div class="card-top">
+          <div>
+            <div class="card-title"><code>${escapeHtml(v.term)}</code> · ${escapeHtml(v.zhName)}</div>
+            <div class="badges-row">
+              <span class="badge">${escapeHtml(v.domain)}</span>
+              <span class="badge badge-source">${escapeHtml(v.source)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-scene">${escapeHtml(v.meaning)}</div>
+        <div class="vocab-contrast">
+          <div class="vocab-bad">❌ 外行说法：${escapeHtml(v.bad)}</div>
+          <div class="vocab-good">✅ 专家锚点：${escapeHtml(v.good)}</div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-vact="to-gen" data-term="${escapeHtml(v.term)}" data-good="${escapeHtml(v.good)}">+ 织入许愿器</button>
+          <button type="button" class="btn btn-sm" data-vact="to-builder" data-good="${escapeHtml(v.good)}">+ 送入工坊</button>
+          <button type="button" class="btn btn-sm" data-vact="copy" data-good="${escapeHtml(v.good)}">复制精准指令</button>
+        </div>
+      </article>
+    `).join("");
   }
 
-  function closeModal() {
-    document.getElementById("modalBackdrop").classList.remove("open");
+  function buildVocabAskPrompt() {
+    const topic = document.getElementById("vTopicInput").value.trim();
+    const targetDesc = topic ? `我正在做/优化：「${topic}」。` : "请结合我们当前对话正在构建的项目或模块。";
+    if (state.langMode === "zh") {
+      return `${targetDesc}\n我缺少该领域最精准的专业词汇来描述理想效果，先不要改代码。\n请教我 8–12 个最能决定本题上限的专家级术语，严格按「用上这个概念能在多大程度上改变最终做出来的东西」从高到低排序；每个词说明：1）精准英文原词与中文名；2）一句话直觉解释；3）如果用在我当前项目里会具体改变什么设计。等我挑中关键词后再动手。`;
+    }
+    return `${targetDesc}\nI lack the vocabulary to describe what I want. Teach me the expert words for what I'm building—do NOT edit files yet.\nGive me 8–12 precision domain terms, ranked strictly by how dramatically each term would change what actually gets built. For each term, give: (1) exact term, (2) 1-sentence intuition, and (3) concrete impact on our implementation. Wait for me to pick the terms before coding.`;
   }
 
   function engineLabel(id) {
@@ -723,7 +1773,7 @@
     if (id === "gemini-4-neon-low") return "Gemini 4 Neon";
     if (id === "gemini-4-carbon-low") return "Gemini 4 Carbon";
     if (id === "claude-sonnet-5-5-low") return "Claude Sonnet 5.5";
-    return "本地模板";
+    return "本地三段式引擎";
   }
 
   function renderGenerateResult() {
@@ -735,23 +1785,39 @@
     box.style.display = "flex";
     const metaEl = document.getElementById("gMeta");
     if (genResult.isFallback) {
-      metaEl.textContent = `⚠️ 模型调用失败已降级本地模板（${genResult.fallbackReason || "超时"}）· 场景：${genResult.detectedScene}`;
+      metaEl.textContent = `⚠️ 模型不可用已无缝切至本地三段式引擎（${genResult.fallbackReason || "离线/超时"}）· 场景：${genResult.detectedScene}`;
     } else if (genResult.engineUsed === "local") {
-      metaEl.textContent = `⚡ 本地模板 · 场景：${genResult.detectedScene} · ${genResult.reason}`;
+      metaEl.textContent = `⚡ 本地三段式引擎 (0ms) · 场景：${genResult.detectedScene} · ${genResult.reason}`;
     } else {
       const sec = ((genResult.durationMs || 0) / 1000).toFixed(1);
-      const ctxTag = genResult.contextUsed ? ` · 📎 已结合 ${genResult.contextTurns} 条对话记录` : "";
+      const ctxTag = genResult.contextUsed ? ` · 📎 已融合 ${genResult.contextTurns} 条上下文` : "";
       metaEl.textContent = `🤖 ${engineLabel(genResult.engineUsed)} (${sec}s)${ctxTag} · 场景：${genResult.detectedScene} · ${genResult.reason}`;
     }
-    const order = ["delusional", "align", "redteam"];
+
+    const order = ["delusional", "align", "redteam", "autonomous"].filter((k) => genResult.variants && genResult.variants[k]);
     document.getElementById("gStylePills").innerHTML = order.map((k) => {
       const v = genResult.variants[k];
-      const rec = genResult.recommendedStyle === k ? " (推荐)" : "";
+      const rec = genResult.recommendedStyle === k ? " ★推荐" : "";
       return `<button type="button" class="pill ${genStyle === k ? "active" : ""}" data-gstyle="${k}">${escapeHtml(v.label + rec)}</button>`;
     }).join("");
+
+    const termsWrap = document.getElementById("gSuggestedTermsWrap");
+    const terms = Array.isArray(genResult.suggestedTerms) ? genResult.suggestedTerms : [];
+    if (terms.length) {
+      termsWrap.style.display = "block";
+      document.getElementById("gSuggestedTerms").innerHTML = terms.map((t) =>
+        `<button type="button" class="pill" data-inject-term="${escapeHtml(t)}">+ ${escapeHtml(t)}</button>`
+      ).join("");
+    } else {
+      termsWrap.style.display = "none";
+    }
+
     const activeVar = genResult.variants[genStyle] || genResult.variants.delusional;
     const modeKey = state.langMode === "zh" ? "zh" : "mixed";
     document.getElementById("gPreview").value = activeVar[modeKey] || activeVar.mixed;
+
+    const beforeScore = genResult.powerReport ? genResult.powerReport.beforeScore : 0;
+    renderPowerWidget("gPreview", "gPowerBadge", "gPowerFill", "gPowerChips", "gPowerTitle", beforeScore);
   }
 
   function applyState(next) {
@@ -766,11 +1832,30 @@
     renderLangSeg();
     renderCategories();
     renderCards();
+    renderHistory();
     updateBuilderPreview();
     renderGenerateResult();
+    renderVocabSection();
   }
 
-  // Event bindings
+  function openModal(card) {
+    document.getElementById("modalTitle").textContent = card && card.id ? "编辑提示词卡片" : "新建提示词卡片";
+    document.getElementById("mId").value = (card && card.id) || "";
+    document.getElementById("mTitle").value = (card && card.title) || "";
+    document.getElementById("mCategory").value = (card && card.category) || "自定义";
+    document.getElementById("mSource").value = (card && card.source) || (card && card.id ? "@poteto" : "自定义");
+    document.getElementById("mScene").value = (card && card.scene) || "";
+    document.getElementById("mTags").value = card && Array.isArray(card.tags) ? card.tags.join(", ") : "";
+    document.getElementById("mMixed").value = (card && card.promptMixed) || "";
+    document.getElementById("mZh").value = (card && card.promptZh) || "";
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  // ==================== 事件绑定 ====================
   document.getElementById("langSeg").addEventListener("click", async (ev) => {
     const btn = ev.target.closest("button[data-lang]");
     if (!btn) return;
@@ -780,13 +1865,45 @@
   });
 
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      activeTab = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
-      document.getElementById("generateView").style.display = activeTab === "generate" ? "flex" : "none";
-      document.getElementById("cardsView").style.display = activeTab === "cards" ? "flex" : "none";
-      document.getElementById("builderView").style.display = activeTab === "builder" ? "flex" : "none";
-    });
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "/" && activeTab === "cards" && document.activeElement !== document.getElementById("searchInput")) {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (tag !== "INPUT" && tag !== "TEXTAREA") {
+        ev.preventDefault();
+        document.getElementById("searchInput").focus();
+      }
+    }
+  });
+
+  // 一键补齐短板胶囊点击（同时支持生成器与工坊）
+  document.body.addEventListener("click", (ev) => {
+    const patchBtn = ev.target.closest("button[data-patch-target]");
+    if (!patchBtn) return;
+    const targetId = patchBtn.dataset.patchTarget;
+    const key = patchBtn.dataset.patchKey;
+    const dim = POWER_DIMENSIONS.find((d) => d.key === key);
+    if (!dim) return;
+    const ta = document.getElementById(targetId);
+    const addon = state.langMode === "zh" ? dim.patchZh : dim.patchMixed;
+    ta.value = (ta.value.trim() ? ta.value.trim() + "\n\n" : "") + addon;
+    if (targetId === "gPreview") {
+      const bScore = genResult && genResult.powerReport ? genResult.powerReport.beforeScore : 0;
+      renderPowerWidget("gPreview", "gPowerBadge", "gPowerFill", "gPowerChips", "gPowerTitle", bScore);
+    } else {
+      renderPowerWidget("bPreview", "bPowerBadge", "bPowerFill", "bPowerChips", null, null);
+    }
+    showToast(`已补齐「${dim.label}」护栏`);
+  });
+
+  document.getElementById("gPreview").addEventListener("input", () => {
+    const bScore = genResult && genResult.powerReport ? genResult.powerReport.beforeScore : 0;
+    renderPowerWidget("gPreview", "gPowerBadge", "gPowerFill", "gPowerChips", "gPowerTitle", bScore);
+  });
+  document.getElementById("bPreview").addEventListener("input", () => {
+    renderPowerWidget("bPreview", "bPowerBadge", "bPowerFill", "bPowerChips", null, null);
   });
 
   let isGenerating = false;
@@ -799,10 +1916,10 @@
     isGenerating = true;
     btn.disabled = true;
     let sec = 0;
-    btn.textContent = engine === "local" ? "生成中…" : "⏳ 生成中 (0s)…";
+    btn.textContent = engine === "local" ? "升级中…" : "⏳ 定制中 (0s)…";
     const timer = engine === "local" ? null : setInterval(() => {
       sec += 1;
-      btn.textContent = `⏳ 生成中 (${sec}s)…`;
+      btn.textContent = `⏳ 定制中 (${sec}s)…`;
     }, 1000);
     try {
       const res = await api("/api/generate", "POST", {
@@ -815,25 +1932,27 @@
       genResult = res;
       genStyle = res.recommendedStyle || "delusional";
       renderGenerateResult();
+      const freshState = await api("/api/state", "GET");
+      if (freshState && freshState.ok) {
+        state.history = freshState.history || [];
+        renderHistory();
+      }
     } catch {
-      showToast("生成请求失败，可切换本地模板重试");
+      showToast("生成请求失败，可切至本地三段式引擎重试");
     } finally {
       if (timer) clearInterval(timer);
       isGenerating = false;
       btn.disabled = false;
-      btn.textContent = "✨ 生成";
+      btn.textContent = "✨ 许愿升级";
     }
   }
 
   document.getElementById("gEngineSelect").addEventListener("change", async (ev) => {
-    const next = await api("/api/prefs", "POST", { genEngine: ev.target.value });
-    applyState(next);
+    applyState(await api("/api/prefs", "POST", { genEngine: ev.target.value }));
   });
   document.getElementById("gUseContext").addEventListener("change", async (ev) => {
-    const next = await api("/api/prefs", "POST", { useContext: ev.target.checked });
-    applyState(next);
+    applyState(await api("/api/prefs", "POST", { useContext: ev.target.checked }));
   });
-
   document.getElementById("gRunBtn").addEventListener("click", runGenerate);
   document.getElementById("gInput").addEventListener("keydown", (ev) => {
     if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
@@ -858,6 +1977,20 @@
     genStyle = btn.dataset.gstyle;
     renderGenerateResult();
   });
+  document.getElementById("gSuggestedTerms").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-inject-term]");
+    if (!btn) return;
+    const term = btn.dataset.injectTerm;
+    const ta = document.getElementById("gPreview");
+    if (ta.value.includes(term)) return showToast("该术语已在提示词中");
+    const line = state.langMode === "zh"
+      ? `\n- 重点引入并落实领域锚点概念：${term}`
+      : `\n- Explicitly apply precision domain concept: ${term}`;
+    ta.value = ta.value.trim() + line;
+    const bScore = genResult && genResult.powerReport ? genResult.powerReport.beforeScore : 0;
+    renderPowerWidget("gPreview", "gPowerBadge", "gPowerFill", "gPowerChips", "gPowerTitle", bScore);
+    showToast(`已织入术语：${term}`);
+  });
   document.getElementById("gSendBtn").addEventListener("click", async (ev) => {
     const txt = document.getElementById("gPreview").value.trim();
     if (!txt) return showToast("内容为空");
@@ -866,19 +1999,28 @@
   document.getElementById("gCopyBtn").addEventListener("click", async () => {
     const txt = document.getElementById("gPreview").value.trim();
     if (!txt) return showToast("内容为空");
-    const ok = await copyText(txt);
-    showToast(ok ? "已复制到剪贴板" : "复制失败");
+    showToast((await copyText(txt)) ? "已复制到剪贴板" : "复制失败");
+  });
+  document.getElementById("gToBuilderBtn").addEventListener("click", () => {
+    const raw = document.getElementById("gInput").value.trim() || document.getElementById("gPreview").value.trim();
+    document.getElementById("bTarget").value = raw;
+    switchTab("builder");
+    updateBuilderPreview();
+    showToast("已送入积木工坊");
   });
   document.getElementById("gSaveBtn").addEventListener("click", () => {
     if (!genResult) return showToast("请先生成提示词");
     const v = genResult.variants[genStyle] || genResult.variants.delusional;
+    const edited = document.getElementById("gPreview").value.trim();
     const raw = document.getElementById("gInput").value.trim();
     openModal({
-      title: raw.slice(0, 20),
+      title: raw.slice(0, 22),
       category: genResult.detectedCategory || "自定义",
-      scene: raw.slice(0, 60),
-      promptMixed: v.mixed,
-      promptZh: v.zh
+      source: "@poteto 定制",
+      scene: raw.slice(0, 64),
+      tags: [genResult.detectedScene || "许愿"],
+      promptMixed: state.langMode === "mixed" ? edited : v.mixed,
+      promptZh: state.langMode === "zh" ? edited : v.zh
     });
   });
   document.getElementById("gAiBtn").addEventListener("click", async (ev) => {
@@ -887,11 +2029,27 @@
     await sendToChat(ev.target, genResult.aiDeepRewrite[modeKey]);
   });
 
+  document.getElementById("gHistoryList").addEventListener("click", (ev) => {
+    const item = ev.target.closest("button[data-hist-idx]");
+    if (!item) return;
+    const h = (state.history || [])[Number(item.dataset.histIdx)];
+    if (!h) return;
+    document.getElementById("gInput").value = h.rawPrompt || "";
+    genResult = { ok: true, ...h };
+    genStyle = h.recommendedStyle || "delusional";
+    renderGenerateResult();
+    showToast("已恢复该条许愿记录");
+  });
+  document.getElementById("clearHistoryBtn").addEventListener("click", async () => {
+    applyState(await api("/api/clear-history", "POST", {}));
+    showToast("已清空最近生成记录");
+  });
+
+  // 咒语库交互
   document.getElementById("searchInput").addEventListener("input", (ev) => {
     searchQuery = ev.target.value || "";
     renderCards();
   });
-
   document.getElementById("catPills").addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-cat]");
     if (!btn) return;
@@ -899,7 +2057,19 @@
     renderCategories();
     renderCards();
   });
-
+  document.getElementById("cardList").addEventListener("input", (ev) => {
+    const inp = ev.target.closest("input[data-slot-card]");
+    if (!inp) return;
+    const cid = inp.dataset.slotCard;
+    const sname = inp.dataset.slotName;
+    if (!cardSlotValues[cid]) cardSlotValues[cid] = {};
+    cardSlotValues[cid][sname] = inp.value;
+    const card = state.cards.find((c) => c.id === cid);
+    const previewEl = document.querySelector(`[data-preview-id="${CSS.escape(cid)}"]`);
+    if (card && previewEl) {
+      previewEl.textContent = resolvedCardText(card);
+    }
+  });
   document.getElementById("cardList").addEventListener("click", async (ev) => {
     const btn = ev.target.closest("button[data-act]");
     if (!btn) return;
@@ -908,41 +2078,65 @@
     const card = state.cards.find((c) => c.id === id);
     if (!card) return;
     const act = btn.dataset.act;
+    const finalTxt = resolvedCardText(card);
 
     if (act === "fav") {
       applyState(await api("/api/toggle-favorite", "POST", { id }));
     } else if (act === "send") {
-      await sendToChat(btn, cardText(card));
+      await sendToChat(btn, finalTxt);
     } else if (act === "copy") {
-      const ok = await copyText(cardText(card));
-      showToast(ok ? "已复制到剪贴板" : "复制失败");
+      showToast((await copyText(finalTxt)) ? "已复制到剪贴板" : "复制失败");
     } else if (act === "expand") {
       if (expandedIds.has(id)) expandedIds.delete(id);
       else expandedIds.add(id);
       renderCards();
     } else if (act === "edit") {
       openModal(card);
+    } else if (act === "reset-one") {
+      applyState(await api("/api/delete-card", "POST", { id, action: "reset" }));
+      showToast("已还原为内置默认版本");
     } else if (act === "del") {
       applyState(await api("/api/delete-card", "POST", { id }));
-      showToast(card.builtin ? "已隐藏内置卡片（点底部“恢复内置”可找回）" : "已删除卡片");
+      showToast(card.builtin ? "已隐藏内置卡片（底部“恢复内置”可找回）" : "已删除自定义卡片");
     } else if (act === "to-builder") {
-      document.getElementById("bTarget").value = cardText(card);
-      document.querySelector('.tab-btn[data-tab="builder"]').click();
+      document.getElementById("bTarget").value = finalTxt;
+      switchTab("builder");
       updateBuilderPreview();
-      showToast("已送入拼装器");
+      showToast("已送入积木工坊");
     }
   });
 
-  document.getElementById("bTarget").addEventListener("input", updateBuilderPreview);
-  document.getElementById("bValves").addEventListener("click", (ev) => {
-    const btn = ev.target.closest("button[data-valve]");
+  // 积木工坊交互
+  document.getElementById("bRecipes").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-recipe]");
     if (!btn) return;
-    const id = btn.dataset.valve;
-    if (bState.valves.has(id)) bState.valves.delete(id);
-    else bState.valves.add(id);
+    const r = RECIPES.find((x) => x.id === btn.dataset.recipe);
+    if (!r) return;
+    bState.valves = new Set(r.valves);
+    bState.goal = r.goal;
+    bState.anti = new Set(r.anti);
+    bState.ropes = new Set(r.ropes);
+    bState.guards = new Set(r.guards);
     renderBuilderPills();
     updateBuilderPreview();
+    showToast(`已套用配方：${r.label}`);
   });
+  document.getElementById("bTarget").addEventListener("input", updateBuilderPreview);
+  function bindMultiSet(containerId, attr, setRef) {
+    document.getElementById(containerId).addEventListener("click", (ev) => {
+      const btn = ev.target.closest(`button[${attr}]`);
+      if (!btn) return;
+      const id = btn.getAttribute(attr);
+      if (setRef.has(id)) setRef.delete(id);
+      else setRef.add(id);
+      renderBuilderPills();
+      updateBuilderPreview();
+    });
+  }
+  bindMultiSet("bValves", "data-valve", bState.valves);
+  bindMultiSet("bAntiShortcuts", "data-anti", bState.anti);
+  bindMultiSet("bRopes", "data-rope", bState.ropes);
+  bindMultiSet("bGuards", "data-guard", bState.guards);
   document.getElementById("bGoals").addEventListener("click", (ev) => {
     const btn = ev.target.closest("button[data-goal]");
     if (!btn) return;
@@ -950,16 +2144,6 @@
     renderBuilderPills();
     updateBuilderPreview();
   });
-  document.getElementById("bGuards").addEventListener("click", (ev) => {
-    const btn = ev.target.closest("button[data-guard]");
-    if (!btn) return;
-    const id = btn.dataset.guard;
-    if (bState.guards.has(id)) bState.guards.delete(id);
-    else bState.guards.add(id);
-    renderBuilderPills();
-    updateBuilderPreview();
-  });
-
   document.getElementById("bSendBtn").addEventListener("click", async (ev) => {
     const txt = document.getElementById("bPreview").value.trim();
     if (!txt) return showToast("拼装结果为空");
@@ -968,8 +2152,7 @@
   document.getElementById("bCopyBtn").addEventListener("click", async () => {
     const txt = document.getElementById("bPreview").value.trim();
     if (!txt) return showToast("拼装结果为空");
-    const ok = await copyText(txt);
-    showToast(ok ? "已复制到剪贴板" : "复制失败");
+    showToast((await copyText(txt)) ? "已复制到剪贴板" : "复制失败");
   });
   document.getElementById("bSaveBtn").addEventListener("click", () => {
     const txt = document.getElementById("bPreview").value.trim();
@@ -977,12 +2160,53 @@
     openModal({
       title: "",
       category: "自定义",
+      source: "积木配方",
       scene: document.getElementById("bTarget").value.trim().slice(0, 60),
+      tags: ["积木拼装"],
       promptMixed: state.langMode === "mixed" ? txt : "",
       promptZh: state.langMode === "zh" ? txt : ""
     });
   });
 
+  // 词典破壁交互
+  document.getElementById("vAskAiBtn").addEventListener("click", async (ev) => {
+    await sendToChat(ev.target, buildVocabAskPrompt());
+  });
+  document.getElementById("vCopyAskBtn").addEventListener("click", async () => {
+    showToast((await copyText(buildVocabAskPrompt())) ? "已复制索词提示词" : "复制失败");
+  });
+  document.getElementById("vocabSearchInput").addEventListener("input", (ev) => {
+    vocabQuery = ev.target.value || "";
+    renderVocabSection();
+  });
+  document.getElementById("vocabDomainPills").addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button[data-vdomain]");
+    if (!btn) return;
+    activeVocabDomain = btn.dataset.vdomain;
+    renderVocabSection();
+  });
+  document.getElementById("vocabList").addEventListener("click", async (ev) => {
+    const btn = ev.target.closest("button[data-vact]");
+    if (!btn) return;
+    const act = btn.dataset.vact;
+    const good = btn.dataset.good || "";
+    if (act === "copy") {
+      showToast((await copyText(good)) ? "已复制专家锚点指令" : "复制失败");
+    } else if (act === "to-gen") {
+      const inp = document.getElementById("gInput");
+      inp.value = (inp.value.trim() ? inp.value.trim() + "\n" : "") + good;
+      switchTab("generate");
+      runGenerate();
+    } else if (act === "to-builder") {
+      const inp = document.getElementById("bTarget");
+      inp.value = (inp.value.trim() ? inp.value.trim() + "\n" : "") + good;
+      switchTab("builder");
+      updateBuilderPreview();
+      showToast("已加入工坊任务目标");
+    }
+  });
+
+  // 弹窗与备份交互
   document.getElementById("newCardBtn").addEventListener("click", () => openModal(null));
   document.getElementById("mCancelBtn").addEventListener("click", closeModal);
   document.getElementById("modalBackdrop").addEventListener("click", (ev) => {
@@ -993,7 +2217,9 @@
       id: document.getElementById("mId").value,
       title: document.getElementById("mTitle").value,
       category: document.getElementById("mCategory").value,
+      source: document.getElementById("mSource").value,
       scene: document.getElementById("mScene").value,
+      tags: document.getElementById("mTags").value,
       promptMixed: document.getElementById("mMixed").value,
       promptZh: document.getElementById("mZh").value
     };
@@ -1001,25 +2227,72 @@
     if (!next.ok) return showToast(next.error || "保存失败");
     applyState(next);
     closeModal();
-    showToast("已保存到本地");
+    showToast("卡片已持久化保存");
   });
 
   document.getElementById("exportBtn").addEventListener("click", async () => {
-    const ok = await copyText(JSON.stringify(state.cards, null, 2));
-    showToast(ok ? "已复制全部卡片 JSON 备份" : "导出失败");
-  });
-  document.getElementById("resetBtn").addEventListener("click", async () => {
-    applyState(await api("/api/reset-builtins", "POST", {}));
-    showToast("已恢复全部内置卡片");
+    const res = await api("/api/export-backup", "GET");
+    const jsonStr = JSON.stringify(res && res.ok ? res : state.cards, null, 2);
+    const copied = await copyText(jsonStr);
+    try {
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `delusional-prompt-panel-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    } catch {}
+    showToast(copied ? "备份已下载并复制到剪贴板" : "备份已导出");
   });
 
-  // Init
+  const importModal = document.getElementById("importModalBackdrop");
+  document.getElementById("importOpenBtn").addEventListener("click", () => {
+    document.getElementById("importJsonText").value = "";
+    document.getElementById("importFileInput").value = "";
+    document.getElementById("importReplaceChk").checked = false;
+    importModal.classList.add("open");
+  });
+  document.getElementById("importCancelBtn").addEventListener("click", () => importModal.classList.remove("open"));
+  importModal.addEventListener("click", (ev) => {
+    if (ev.target === importModal) importModal.classList.remove("open");
+  });
+  document.getElementById("importFileInput").addEventListener("change", (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      document.getElementById("importJsonText").value = String(reader.result || "");
+    };
+    reader.readAsText(file);
+  });
+  document.getElementById("importConfirmBtn").addEventListener("click", async () => {
+    const raw = document.getElementById("importJsonText").value.trim();
+    if (!raw) return showToast("请先粘贴或选择备份 JSON");
+    const mode = document.getElementById("importReplaceChk").checked ? "replace" : "merge";
+    const next = await api("/api/import-backup", "POST", { backup: raw, mode });
+    if (!next.ok) return showToast(next.error || "导入失败");
+    applyState(next);
+    importModal.classList.remove("open");
+    showToast("备份已成功恢复");
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", async () => {
+    applyState(await api("/api/reset-builtins", "POST", {}));
+    showToast("已恢复全部 33 张内置咒语卡片");
+  });
+
+  // 初始化
   document.getElementById("gCtxHint").textContent = (window.sidecar && window.sidecar.conversationId)
-    ? "（已关联当前窗口）"
-    : "（当前无活跃对话）";
+    ? "（已关联当前会话）"
+    : "（独立预览模式）";
   renderBuilderPills();
+  renderVocabSection();
+  updateBuilderPreview();
   api("/api/state", "GET").then(applyState).catch(() => {
-    document.getElementById("countInfo").textContent = "连接失败";
+    document.getElementById("countInfo").textContent = "后端连接失败";
   });
 })();
 </script>
