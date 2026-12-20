@@ -1,6 +1,6 @@
 {
   "display_name": "许愿提示词",
-  "description": "输入简单需求一键生成 @poteto 许愿式与实证驱动提示词，支持按场景速查、积木式拼装与自定义卡片本地持久化。",
+  "description": "输入大白话一键升级 100x 三段式实证提示词：内置实时五维战力体检仪、33 张 @poteto/@rchen/@orcdev/Promptvengers 咒语库、积木工坊与专家黑话词典。",
   "command": "node",
   "args": ["server.mjs"],
   "restart_policy": "on-failure",

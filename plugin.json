@@ -1,7 +1,8 @@
 {
   "name": "prompt-panel",
-  "displayName": "许愿提示词面板 (@poteto)",
-  "description": "基于 @poteto 方法论的右侧常驻提示词面板：支持输入简单需求一键生成许愿提示词、按场景速查卡片、积木式拼装、中英模式切换、本地自定义收藏与一键直发当前对话。",
-  "version": "1.1.0",
-  "logo": "assets/logo.svg"
+  "displayName": "许愿提示词工作台 (@poteto 100x)",
+  "description": "基于 @poteto 许愿式与实证驱动工程体系的右侧常驻工作台 v2.0：支持 14 场景四变体生成（激进三段式/破词穷对齐/红队排雷/过夜蜂群）、实时五维战力体检仪与一键补齐安全绳、33 张大师咒语库（支持槽位填空）、六段积木工坊与 20 词专家黑话词典。",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "repository": "https://github.com/lokih1028/delusional-prompt-panel"
 }
